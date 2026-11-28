@@ -1,5 +1,23 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.5.4 « La Mage (1/2) »
+
+Version affichée dans les Options : **v4.5.4**
+
+### Ajouté
+- Mage femme, nouveau design : attente, marche et cavalière.
+- 5 coiffures : queue de cheval très longue, cascade ondulée, prêtresse, grosse tresse, pixie bouclée. Cheveux à la couleur de l'aventurière.
+- 21 bâtons, 10 tenues et 10 tenues légendaires ajustées au corps féminin.
+- Tenue démoniaque de la Mage : couronne de petites flammes noires et rouges.
+- Menu Développeur « Personnage » : case « Mage ♀ ».
+
+### Corrigé
+- Rien.
+
+### Modifié
+- À cheval, les cheveux longs de la Mage retombent sur le cheval.
+- Ses gestes (combat, victoire, fouille, construction) arrivent en v4.5.5 : en attendant, elle reste en pose d'attente.
+
 ## v4.5.3 « Le Mage (2/2) »
 
 Version affichée dans les Options : **v4.5.3**

@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.5.3 « Le Mage (2/2) »**
+Version actuelle du jeu : **v4.5.4 « La Mage (1/2) »**
 
 Numérotation : rester en 4.5.x tant que x < 10.
 
@@ -829,11 +829,13 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai à valider.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.5.4 « La Mage (1/2) » (prochain)
-- [ ] Femme : corps par code, 5 nouvelles coiffures du joueur, marche, cavalière, case du menu.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## v4.5.4 « La Mage (1/2) »
+- Choix : robe longue cintrée, même cape ; 5 coiffures dessinées par le joueur (queue de cheval très longue, cascade, prêtresse, grosse tresse, pixie) ; tenue démoniaque avec couronne de petites flammes noires et rouges.
+- [x] Femme : corps par code, 5 nouvelles coiffures du joueur, marche, cavalière, case du menu.
+- [x] Essai à valider.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.5.5 « La Mage (2/2) »
+## 🔜 v4.5.5 « La Mage (2/2) » (prochain)
 - [ ] Femme : combat, victoire, fouille et construction.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
