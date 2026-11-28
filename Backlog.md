@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.5.4 « La Mage (1/2) »**
+Version actuelle du jeu : **v4.5.5 « La Mage (2/2) »**
 
 Numérotation : rester en 4.5.x tant que x < 10.
 
@@ -835,11 +835,13 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai à valider.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.5.5 « La Mage (2/2) » (prochain)
-- [ ] Femme : combat, victoire, fouille et construction.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## v4.5.5 « La Mage (2/2) »
+- Choix : mêmes gestes que le Mage ; léger flottement des cheveux ; en fouille les cheveux très longs traînent au sol.
+- [x] Femme : combat, victoire, fouille et construction.
+- [x] Essai à valider.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.5.6 « Le Nécromancien (1/2) »
+## 🔜 v4.5.6 « Le Nécromancien (1/2) » (prochain)
 - [ ] Homme : référence, rotations, marche, coiffures (5), cavalier, case du menu « Personnage ». Équipement : bâton du Mage.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 

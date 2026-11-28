@@ -1527,8 +1527,8 @@ function buildPgHero(cls,fem,id,eq,coif,col){const pa=cls==='Pa',vo=cls==='V',as
  // poses de profil : case plus large, ancrée au même point au sol (x=74, y=136)
  // Paladin : son axe est à x=80 (image de marche centrée dans la case 160)
  // Voleur : 24 poses (an), même ancre que le Paladin (x=80)
- const A=PG_A.w,an=vo?PG_VA.p.length:PG_A.n,atx=mg&&fem?tex:mg?pxTex(mActSheet(id,eq,coif,hair),PG_MCOLS):pxTex(vo||as?vActSheet(eq,id,coif,hair,fem,as):pa?paActSheet(id,eq,coif,fem,col):pgActSheet(id,eq,fem,coif,col),vo||as?PG_VCOLS:an),geoA=mg&&fem?mesh.geometry:mg?new TH.PlaneGeometry(PG_MW*u,PG_MW*u).translate(8*u,86*u,0):new TH.PlaneGeometry(A*u,A*u).translate((A/2-(pa||vo||as?80:74))*u,(A/2-(A-136))*u,0);
- if(vo||as){atx.repeat.y=1/Math.ceil(an/PG_VCOLS);atx.offset.y=1-atx.repeat.y}else if(mg&&!fem){atx.repeat.y=.5;atx.offset.y=.5}
+ const A=PG_A.w,an=vo?PG_VA.p.length:PG_A.n,atx=mg?pxTex(mActSheet(id,eq,coif,hair,fem),PG_MCOLS):pxTex(vo||as?vActSheet(eq,id,coif,hair,fem,as):pa?paActSheet(id,eq,coif,fem,col):pgActSheet(id,eq,fem,coif,col),vo||as?PG_VCOLS:an),geoA=mg?new TH.PlaneGeometry(PG_MW*u,PG_MW*u).translate(8*u,86*u,0):new TH.PlaneGeometry(A*u,A*u).translate((A/2-(pa||vo||as?80:74))*u,(A/2-(A-136))*u,0);
+ if(vo||as){atx.repeat.y=1/Math.ceil(an/PG_VCOLS);atx.offset.y=1-atx.repeat.y}else if(mg){atx.repeat.y=.5;atx.offset.y=.5}
  mat.userData.alt=[tex,atx];mat.userData.geos=[mesh.geometry,geoA];
  m.userData={legs:lg,arms:ar,T:G0(),body:G0(),cls,fem,orb:null,H:0,mesh,piv,tex,atx,geoW:mesh.geometry,geoA,mat,ham,pg:1,pa,vo,as,mg,hair,an};return m}
 // affiche la pose d'action (o.act) ou revient au sprite de marche ; petit saut de victoire

@@ -1,5 +1,20 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.5.5 « La Mage (2/2) »
+
+Version affichée dans les Options : **v4.5.5**
+
+### Ajouté
+- Mage femme en action : garde, lancer de sort bâton tendu, bâton levé au ciel (pluie et sorts de classe), victoire bâton brandi avec éclat, fouille et construction au marteau.
+- Sur ces gestes : les 5 coiffures, la couleur des cheveux, les tenues et les 10 tenues légendaires, les 21 bâtons, les sorts à la couleur du bâton légendaire.
+- Pendant les gestes, les pointes des cheveux longs partent vers l'arrière ; à la fouille et à la frappe, les cheveux très longs s'étalent au sol.
+
+### Corrigé
+- La Mage ne reste plus en pose d'attente pendant les combats, la fouille et la construction.
+
+### Modifié
+- Construction : la Mage enchaîne les coups sans revenir debout.
+
 ## v4.5.4 « La Mage (1/2) »
 
 Version affichée dans les Options : **v4.5.4**
