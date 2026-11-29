@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.6.1 « Le Rôdeur (2/2) »**
+Version actuelle du jeu : **v4.6.2 « La Rôdeuse (1/2) »**
 
 Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
@@ -875,11 +875,13 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai validé (tout par code, sans nouvelle génération PixelLab).
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.6.2 « La Rôdeuse (1/2) » (prochain)
-- [ ] Femme : corps par code, 5 nouvelles coiffures du joueur, marche, cavalière, case du menu.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## ✅ v4.6.2 « La Rôdeuse (1/2) »
+- [x] Femme : corps par code, 5 nouvelles coiffures du joueur, marche, cavalière, case du menu.
+- Choix : même tenue que l'homme avec taille fine, carquois à la hanche droite, pas de couronne de flammes ; coiffures Queue à liens, Boucles, Locks, Fine natte, Chignon.
+- [x] Essai validé.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.6.3 « La Rôdeuse (2/2) »
+## 🔜 v4.6.3 « La Rôdeuse (2/2) » (prochain)
 - [ ] Femme : combat, victoire, fouille et construction.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 

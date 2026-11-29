@@ -1,5 +1,19 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.6.2 « La Rôdeuse (1/2) »
+
+Version affichée dans les Options : **v4.6.2**
+
+### Ajouté
+- Nouveau design de la Rôdeuse : silhouette affinée, marche et cavalière.
+- 5 coiffures : Queue à liens, Boucles, Locks, Fine natte, Chignon (à la couleur de l'aventurière).
+- Tenues (10 paliers et 10 légendaires avec effets animés) ajustées à sa silhouette ; elle partage les 21 arcs du Rôdeur.
+- Case « Rôdeur ♀ » dans Développeur > Personnage.
+- En attendant ses gestes (v4.6.3), elle garde sa pose debout en combat, victoire, fouille et construction.
+
+### Modifié
+- Aucun changement d'équilibrage ni de sauvegarde.
+
 ## v4.6.1 « Le Rôdeur (2/2) »
 
 Version affichée dans les Options : **v4.6.1**
