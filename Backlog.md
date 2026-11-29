@@ -1,8 +1,8 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.5.9 « La Nécromancienne (2/2) »**
+Version actuelle du jeu : **v4.6.0 « Le Rôdeur (1/2) »**
 
-Numérotation : rester en 4.5.x tant que x < 10.
+Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
 ## ✅ Déjà intégré
 
@@ -864,11 +864,13 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai validé.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.6.0 « Le Rôdeur (1/2) » (prochain)
-- [ ] Homme : référence, rotations, marche, coiffures (5), cavalier, case du menu « Personnage ». Équipement : arc à créer (21 variantes), partagé avec le Chasseur.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## ✅ v4.6.0 « Le Rôdeur (1/2) »
+- [x] Homme : référence, rotations, marche, coiffures (5), cavalier, case du menu « Personnage ». Équipement : arc à créer (21 variantes), partagé avec le Chasseur.
+- Choix : arc recourbé tenu en main, carquois ; coiffures référence, Le Fauve, Le Pisteur, La Crinière, Le Vagabond ; tenues aux 10 paliers et 10 légendaires avec effets animés.
+- [x] Essai validé.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.6.1 « Le Rôdeur (2/2) »
+## 🔜 v4.6.1 « Le Rôdeur (2/2) » (prochain)
 - [ ] Homme : combat, victoire, fouille et construction.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 

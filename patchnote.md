@@ -1,5 +1,18 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.6.0 « Le Rôdeur (1/2) »
+
+Version affichée dans les Options : **v4.6.0**
+
+### Ajouté
+- Nouveau design du Rôdeur homme (case « Rôdeur ♂ » du menu Développeur > Personnage) : marche de face, de dos et de profil, carquois, 5 coiffures à la couleur de l'aventurier, cavalier.
+- Arc recourbé tenu en main : 21 variantes (simple, 10 paliers, 10 légendaires animés).
+- Tenues : 10 paliers et 10 légendaires (col, épaulières, motifs, emblème de dos, matière animée ; effets au sol à pied seulement).
+
+### Modifié
+- Combat, victoire, fouille et construction arrivent en v4.6.1 : en attendant, le Rôdeur reste en pose d'attente (sans marteau).
+- Aucun changement d'équilibrage ni de sauvegarde.
+
 ## v4.5.9 « La Nécromancienne (2/2) »
 
 Version affichée dans les Options : **v4.5.9**
