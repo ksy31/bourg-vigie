@@ -1,5 +1,23 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.5.6 « Le Nécromancien (1/2) »
+
+Version affichée dans les Options : **v4.5.6**
+
+### Ajouté
+- Nouveau design du Nécromancien homme (case « Nécromancien ♂ » du menu Développeur > Personnage) : robe sombre, cape violette, pointes d'os et crâne de ceinture ; marche de face, de dos et de profil.
+- 5 coiffures, à la couleur des cheveux de l'aventurier.
+- Les 21 bâtons, les 10 paliers de tenue et les 10 tenues légendaires du Mage, avec les deux marques du Nécromancien (pointes d'os et crâne de ceinture).
+- Couronne de flammes noires et rouges sur la tenue démoniaque.
+- Petit crâne vert flottant près de l'épaule, caché si le bâton ou la tenue est légendaire.
+- Version à cheval.
+
+### Corrigé
+- Rien.
+
+### Modifié
+- Rien. En combat, à la fouille et à la construction, le nouveau Nécromancien reste en pose d'attente jusqu'à la v4.5.7.
+
 ## v4.5.5 « La Mage (2/2) »
 
 Version affichée dans les Options : **v4.5.5**
