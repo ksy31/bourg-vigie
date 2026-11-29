@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.5.7 « Le Nécromancien (2/2) »**
+Version actuelle du jeu : **v4.5.8 « La Nécromancienne (1/2) »**
 
 Numérotation : rester en 4.5.x tant que x < 10.
 
@@ -853,11 +853,13 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai à valider.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.5.8 « La Nécromancienne (1/2) » (prochain)
-- [ ] Femme : corps par code, 5 nouvelles coiffures du joueur, marche, cavalière, case du menu.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## ✅ v4.5.8 « La Nécromancienne (1/2) »
+- [x] Femme : corps par code, 5 nouvelles coiffures du joueur, marche, cavalière, case du menu.
+- Choix : 5 coiffures longues (lâchés, deux tresses, mèche sur un œil, crinière frisée, chignon haut) ; bâton, légendaires et marques du Nécromancien ; couronne de flammes sur la tenue démoniaque.
+- [x] Essai validé.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.5.9 « La Nécromancienne (2/2) »
+## 🔜 v4.5.9 « La Nécromancienne (2/2) » (prochain)
 - [ ] Femme : combat, victoire, fouille et construction.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 

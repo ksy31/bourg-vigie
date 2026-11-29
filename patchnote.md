@@ -1,5 +1,19 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.5.8 « La Nécromancienne (1/2) »
+
+Version affichée dans les Options : **v4.5.8**
+
+### Ajouté
+- Nouveau design de la Nécromancienne (case « Nécromancien ♀ » du menu Développeur > Personnage) : robe sombre cintrée, cape violette, pointes d'os et crâne de ceinture ; marche de face, de dos et de profil.
+- 5 coiffures longues, à la couleur des cheveux de l'aventurière : cheveux lâchés, deux tresses, mèche sur un œil, crinière frisée, chignon haut et longueurs.
+- Les 21 bâtons, les 10 paliers de tenue et les 10 tenues légendaires, avec les marques du Nécromancien et la couronne de flammes de la tenue démoniaque.
+- Petit crâne vert flottant, caché si le bâton ou la tenue est légendaire.
+- Version à cheval, les cheveux longs retombant sur le cheval.
+
+### Modifié
+- La Nécromancienne cochée reste pour l'instant en pose d'attente pendant les combats, la fouille et la construction (gestes en v4.5.9).
+
 ## v4.5.7 « Le Nécromancien (2/2) »
 
 Version affichée dans les Options : **v4.5.7**

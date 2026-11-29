@@ -141,7 +141,7 @@ function vActSheet(eq,id,coif,hair,fem,as){const A=160,cf=Math.max(0,Math.min(4,
 // thèmes dans l'ordre de THP : [métal sombre, métal clair, cape sombre, cape claire] (null : cape démoniaque)
 const PG_TH=[[[52,96,142],[232,250,255],[30,70,120],[96,160,214]],[[14,16,44],[104,108,170],[14,16,50],[48,52,116]],[[28,12,8],[142,92,70],[72,22,8],[190,72,18]],[[40,14,72],[214,164,252],[46,12,70],[140,66,190]],[[84,70,56],[246,236,208],[14,50,62],[50,140,156]],[[18,34,18],[142,184,122],[28,50,18],[78,118,44]],[[10,14,40],[100,118,176],[12,18,56],[42,58,128]],[[60,112,150],[240,255,255],[30,118,140],[130,218,230]],[[12,8,16],[118,100,116],null,null],[[96,52,8],[255,236,150],[110,66,18],[214,158,56]]];
 // v4.4.1 : bvperso = liste des nouveaux designs cochés (classe + 0 homme / 1 femme) ; ancien réglage '1' = tous les prêts, '0' = aucun
-const PG_PRETS=['G0','G1','Pa0','Pa1','V0','V1','As0','As1','M0','M1','Ne0'];
+const PG_PRETS=['G0','G1','Pa0','Pa1','V0','V1','As0','As1','M0','M1','Ne0','Ne1'];
 const PG={sel:(()=>{try{const v=localStorage.getItem('bvperso');if(v==='1')return PG_PRETS.slice();const l=JSON.parse(v||'[]');return Array.isArray(l)?PG_PRETS.filter(k=>l.includes(k)):[]}catch(e){return[]}})(),ready:false,img:{},d:null};
 PG.on=PG.sel.length>0;
 // fichier d'une image : perso_g_<nom>.png, ou perso_f_<nom>.png pour les 4 planches propres à la Guerrière
@@ -150,8 +150,8 @@ const pgFile=k=>'perso_'+(/^(f|pa|v|as|m|ne)_/.test(k)?k:'g_'+k)+'.png';
 const PG_FEET=120,PG_AX=56,PG_S=66/112;
 // emplacement de PXF -> image source (0-5 face, 6-11 dos, 12-17 profil ; face 2 et dos 8 = pose d'attente)
 const PG_SLOT=(()=>{const a=new Array(29).fill(2);[[0,1,2,3,4,5],[6,7,8,9,10,11],[12,13,14,15,16,17]].forEach((l,v)=>l.forEach((k,i)=>{a[[[1,2,15,16,17,18],[4,5,19,20,21,22],[23,24,25,26,27,28]][v][i]]=k}));a[3]=a[8]=8;return a})();
-function pgLoad(){if(!PG.on||typeof document==='undefined'||typeof Image==='undefined')return;const N=['corps','epee','bouclier','epaul','act','act_epee','act_bouclier','act_epaul','f_corps','f_epaul','f_act','f_act_epaul','tetes','f_tetes','pa_corps','pa_tetes','pa_act','pa_f_corps','pa_f_tetes','pa_f_act','v_corps','v_f_corps','v_dague','v_epaul','v_act','v_actp','v_actd','v_f_act','v_f_actp','as_corps','as_act','as_actp','as_f_corps','as_f_act','as_f_actp',...(PG.sel.includes('M0')?['m_corps','m_leg','m_act','m_actleg']:[]),...(PG.sel.includes('M1')?['m_f_corps','m_f_leg','m_f_act','m_f_actleg']:[]),...(PG.sel.some(k=>k[0]==='M')?['m_baton','m_selle','m_actbaton']:[]),...(PG.sel.includes('Ne0')?['ne_corps','ne_baton','ne_leg','ne_selle','ne_act','ne_actleg','ne_actbaton']:[])]; /* planches du Mage et de la Mage : seulement s'ils sont cochés */ let n=0;
- for(const k of N){const im=new Image();im.onload=()=>{PG.img[k]=im;if(++n===N.length){try{const px=m=>{const c=pgCv(m.width,m.height),x=c.getContext('2d');x.drawImage(m,0,0);return x.getImageData(0,0,c.width,c.height)};PG.d=px(PG.img.corps);PG.a=px(PG.img.act);PG.fd=px(PG.img.f_corps);PG.fa=px(PG.img.f_act);PG.tg=px(PG.img.tetes);PG.tf=px(PG.img.f_tetes);PG.pd=px(PG.img.pa_corps);PG.pt=px(PG.img.pa_tetes);PG.px=px(PG.img.pa_act);PG.pfd=px(PG.img.pa_f_corps);PG.pft=px(PG.img.pa_f_tetes);PG.pfx=px(PG.img.pa_f_act);PG.vd=px(PG.img.v_corps);PG.vfd=px(PG.img.v_f_corps);PG.vac=px(PG.img.v_act);PG.vap=px(PG.img.v_actp);PG.vfac=px(PG.img.v_f_act);PG.vfap=px(PG.img.v_f_actp);PG.asfd=px(PG.img.as_f_corps);PG.asfac=px(PG.img.as_f_act);PG.asfap=px(PG.img.as_f_actp);PG.asd=px(PG.img.as_corps);PG.asac=px(PG.img.as_act);PG.asap=px(PG.img.as_actp);if(PG.img.m_corps){PG.md=px(PG.img.m_corps);PG.mad=px(PG.img.m_act)}if(PG.img.ne_corps){PG.ned=px(PG.img.ne_corps);PG.nead=px(PG.img.ne_act)}if(PG.img.m_f_corps){PG.mfd=px(PG.img.m_f_corps);PG.mfad=px(PG.img.m_f_act)}PG.ready=true}catch(e){}}};im.src=pgFile(k)}}
+function pgLoad(){if(!PG.on||typeof document==='undefined'||typeof Image==='undefined')return;const N=['corps','epee','bouclier','epaul','act','act_epee','act_bouclier','act_epaul','f_corps','f_epaul','f_act','f_act_epaul','tetes','f_tetes','pa_corps','pa_tetes','pa_act','pa_f_corps','pa_f_tetes','pa_f_act','v_corps','v_f_corps','v_dague','v_epaul','v_act','v_actp','v_actd','v_f_act','v_f_actp','as_corps','as_act','as_actp','as_f_corps','as_f_act','as_f_actp',...(PG.sel.includes('M0')?['m_corps','m_leg','m_act','m_actleg']:[]),...(PG.sel.includes('M1')?['m_f_corps','m_f_leg','m_f_act','m_f_actleg']:[]),...(PG.sel.some(k=>k[0]==='M')?['m_baton','m_selle','m_actbaton']:[]),...(PG.sel.includes('Ne0')?['ne_corps','ne_leg','ne_act','ne_actleg','ne_actbaton']:[]),...(PG.sel.includes('Ne1')?['ne_f_corps','ne_f_leg']:[]),...(PG.sel.some(k=>k.startsWith('Ne'))?['ne_baton','ne_selle']:[])]; /* planches du Mage et de la Mage : seulement s'ils sont cochés */ let n=0;
+ for(const k of N){const im=new Image();im.onload=()=>{PG.img[k]=im;if(++n===N.length){try{const px=m=>{const c=pgCv(m.width,m.height),x=c.getContext('2d');x.drawImage(m,0,0);return x.getImageData(0,0,c.width,c.height)};PG.d=px(PG.img.corps);PG.a=px(PG.img.act);PG.fd=px(PG.img.f_corps);PG.fa=px(PG.img.f_act);PG.tg=px(PG.img.tetes);PG.tf=px(PG.img.f_tetes);PG.pd=px(PG.img.pa_corps);PG.pt=px(PG.img.pa_tetes);PG.px=px(PG.img.pa_act);PG.pfd=px(PG.img.pa_f_corps);PG.pft=px(PG.img.pa_f_tetes);PG.pfx=px(PG.img.pa_f_act);PG.vd=px(PG.img.v_corps);PG.vfd=px(PG.img.v_f_corps);PG.vac=px(PG.img.v_act);PG.vap=px(PG.img.v_actp);PG.vfac=px(PG.img.v_f_act);PG.vfap=px(PG.img.v_f_actp);PG.asfd=px(PG.img.as_f_corps);PG.asfac=px(PG.img.as_f_act);PG.asfap=px(PG.img.as_f_actp);PG.asd=px(PG.img.as_corps);PG.asac=px(PG.img.as_act);PG.asap=px(PG.img.as_actp);if(PG.img.m_corps){PG.md=px(PG.img.m_corps);PG.mad=px(PG.img.m_act)}if(PG.img.ne_corps){PG.ned=px(PG.img.ne_corps);PG.nead=px(PG.img.ne_act)}if(PG.img.ne_f_corps)PG.nfd=px(PG.img.ne_f_corps);if(PG.img.m_f_corps){PG.mfd=px(PG.img.m_f_corps);PG.mfad=px(PG.img.m_f_act)}PG.ready=true}catch(e){}}};im.src=pgFile(k)}}
 const pgCv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const pgUse=(cls,fem)=>PG.ready&&!!PG.dep&&PG.sel.includes(cls+(fem?1:0));
 // variante d'une pièce selon son palier (0-14) ; à partir de 11, thème légendaire du jeu
@@ -196,6 +196,7 @@ function pgRideSheet(walk,act,id,eq,fem){const{cw,ch}=PG_M,D=fem?PG.fa:PG.a,Y=PG
  PG_SLOT.forEach((k,i)=>cx.drawImage(views[i>=23?1:[3,4,5,8,19,20,21,22].includes(i)?2:0],i*cw,0));return cv}
 // image d'action à afficher (null : marche ou attente). o.af et o.fs viennent de heroFx
 function pgPose(o,h,mv,fg,tm,onHorse){
+ if(o.m.userData.ne&&o.m.userData.fem)return null; // Nécromancienne : gestes en v4.5.9
  if(o.m.userData.mg||o.m.userData.ne){if(onHorse)return null;if(o.af===12)return PG_MCELL[17+((tm/.15|0)&1)]; // victoire : bâton brandi, l'éclat scintille
   const p=fg&&o.af===11?2:pgPose0(o,h,mv,fg,tm,onHorse);return p==null?null:PG_MCELL[p]} // pluie : bâton levé au ciel
  if(fg&&!onHorse&&o.af===11&&o.m.userData.as)return 4; // Assassin : fente pendant son attaque bondissante
@@ -282,8 +283,10 @@ function neCraneEn(x,X,Y){const plein=(i,j)=>{const l=NE_CR[j],c=l&&l[i];return!
  x.fillStyle='rgb(24,20,40)';for(let j=-1;j<=9;j++)for(let i=-1;i<=9;i++)if(!plein(i,j)&&(plein(i-1,j)||plein(i+1,j)||plein(i,j-1)||plein(i,j+1)))x.fillRect(X+i,Y+j,1,1);
  for(let j=0;j<9;j++)for(let i=0;i<9;i++)if(plein(i,j)){x.fillStyle=NE_CRC[NE_CR[j][i]];x.fillRect(X+i,Y+j,1,1)}}
 // corps de l'image k : tenue et cheveux recolorés, puis tenue légendaire par-dessus
-function mBody(k,eq,id,cf,hair,fem,ne){const D=ne?PG.ned:fem?PG.mfd:PG.md,LEG=PG.img[ne?'ne_leg':fem?'m_f_leg':'m_leg'];const cw=112,ch=128,view=k/6|0,av=pgVar(eq.a,id),bv=pgVar(eq.b,id),my=(cf*2+1)*ch,c=pgCv(cw,ch),x=c.getContext('2d');
- x.drawImage(ne?nePaint(k,cf,av,bv,hair):pgPaint(D,k*cw,cf*2*ch,k*cw,my,cw,ch,av,bv,hair,1.5),0,0);
+const mLegNom=(fem,ne)=>ne?(fem?'ne_f_leg':'ne_leg'):fem?'m_f_leg':'m_leg';
+const mDonnees=(fem,ne)=>ne?(fem?PG.nfd:PG.ned):fem?PG.mfd:PG.md;
+function mBody(k,eq,id,cf,hair,fem,ne){const D=mDonnees(fem,ne),LEG=PG.img[mLegNom(fem,ne)];const cw=112,ch=128,view=k/6|0,av=pgVar(eq.a,id),bv=pgVar(eq.b,id),my=(cf*2+1)*ch,c=pgCv(cw,ch),x=c.getContext('2d');
+ x.drawImage(ne?nePaint(k,cf,av,bv,hair,D):pgPaint(D,k*cw,cf*2*ch,k*cw,my,cw,ch,av,bv,hair,1.5),0,0);
  if(av<11)return c;
  const row=3*(av-11),T=mData(LEG,k,row+1),E=mData(LEG,k,row+2),im=x.getImageData(0,0,cw,ch),P=im.data,Z=D.data,W=D.width,
   zone=n=>Math.round(Z[((my+(n/cw|0))*W+k*cw+n%cw)*4]/40),cheveu=new Uint8Array(cw*ch);
@@ -296,7 +299,7 @@ function mBody(k,eq,id,cf,hair,fem,ne){const D=ne?PG.ned:fem?PG.mfd:PG.md,LEG=PG
  x.putImageData(im,0,0);return c}
 // image k : matière de la tenue et du bâton derrière, puis corps et bâton (de dos, le bâton passe derrière)
 function mFrame(k,eq,id,cf,hair,fem,ne){const view=k/6|0,av=pgVar(eq.a,id),wv=pgVar(eq.w,id),c=pgCv(112,128),x=c.getContext('2d'),body=mBody(k,eq,id,cf,hair,fem,ne),bat=PG.img[ne?'ne_baton':'m_baton'];
- if(av>10)mCell(x,PG.img[ne?'ne_leg':fem?'m_f_leg':'m_leg'],k,3*(av-11));if(wv>10)mCell(x,bat,k,20+wv-10);
+ if(av>10)mCell(x,PG.img[mLegNom(fem,ne)],k,3*(av-11));if(wv>10)mCell(x,bat,k,20+wv-10);
  if(view===1){mCell(x,bat,k,wv);x.drawImage(body,0,0)}else{x.drawImage(body,0,0);mCell(x,bat,k,wv)}
  if(ne&&av<=10&&wv<=10)neCrane(x,view,k%6);
  return c}
@@ -311,7 +314,7 @@ function mLongs(garde,D,sx,sy){const S=D.data,W=D.width,chev=new Uint8Array(112*
   for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const u=X+a,v=y+b;if(u>=0&&u<112&&v>=0&&v<112&&chev[v*112+u])garde[y*112+X]=1}}}
 function mRideSheet(eq,id,coif,hair,fem,ne){const bat=PG.img[ne?'ne_baton':'m_baton'],SEL=PG.img[ne?'ne_selle':'m_selle'];const{cw,ch}=PG_M,cf=Math.max(0,Math.min(4,coif|0)),av=pgVar(eq.a,id),bv=pgVar(eq.b,id),wv=pgVar(eq.w,id),cv=pgCv(cw*PG_SLOT.length,ch),cx=cv.getContext('2d');
  // 0 face, 1 profil, 2 dos : image d'attente
- const views=[2,12+2,8].map((k,v)=>{const my=(cf*2+1)*ch,D=ne?PG.ned:fem?PG.mfd:PG.md,Z=D.data,W=D.width,top=mBody(k,eq,id,cf,hair,fem,ne),t=top.getContext('2d'),im=t.getImageData(0,0,cw,ch),P=im.data,G=mData(SEL,v,21),garde=new Uint8Array(cw*ch);
+ const views=[2,12+2,8].map((k,v)=>{const my=(cf*2+1)*ch,D=mDonnees(fem,ne),Z=D.data,W=D.width,top=mBody(k,eq,id,cf,hair,fem,ne),t=top.getContext('2d'),im=t.getImageData(0,0,cw,ch),P=im.data,G=mData(SEL,v,21),garde=new Uint8Array(cw*ch);
   for(let y=0;y<ch;y++)for(let X=0;X<cw;X++){const n=y*cw+X,fin=104+Math.round(2.6*Math.sin(X*.52));garde[n]=y<=98||(y<=fin&&Math.round(Z[((my+y)*W+k*cw+X)*4]/40)===2)||(y<=104&&G[n*4+3]>0)?1:0;}
   if(fem)mLongs(garde,D,k*cw,my);
   for(let n=0;n<cw*ch;n++)if(!garde[n])P[n*4+3]=0;
@@ -321,7 +324,7 @@ function mRideSheet(eq,id,coif,hair,fem,ne){const bat=PG.img[ne?'ne_baton':'m_ba
   if(v===1){buste();jambes()}else{jambes();buste()}
   if(v<2)mCell(b,SEL,3+v,av);
   const o=pgCv(cw,ch),x=o.getContext('2d');
-  if(av>10){const d=pgCv(cw,ch);d.getContext('2d').drawImage(PG.img[ne?'ne_leg':fem?'m_f_leg':'m_leg'],k*cw,3*(av-11)*ch,cw,110,0,0,cw,110);x.drawImage(d,0,-1)}
+  if(av>10){const d=pgCv(cw,ch);d.getContext('2d').drawImage(PG.img[mLegNom(fem,ne)],k*cw,3*(av-11)*ch,cw,110,0,0,cw,110);x.drawImage(d,0,-1)}
   if(wv>10)mCell(x,bat,k,20+wv-10,-1);
   if(v===2){mCell(x,bat,k,wv,-1);x.drawImage(base,0,-1)}else{x.drawImage(base,0,-1);mCell(x,bat,k,wv,-1)}
   if(ne&&av<=10&&wv<=10)neCrane(x,[0,2,1][v],2);
