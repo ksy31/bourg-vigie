@@ -1,5 +1,17 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.5.9 « La Nécromancienne (2/2) »
+
+Version affichée dans les Options : **v4.5.9**
+
+### Ajouté
+- Gestes de la Nécromancienne : garde, sorts lancés bâton en main, victoire bâton brandi, fouille accroupie et construction au marteau.
+- Les 5 coiffures flottent quand elle lance un sort ; les longueurs traînent au sol quand elle s'accroupit.
+- Bâtons, tenues légendaires, couronne de flammes démoniaque et crâne vert flottant suivent les gestes.
+
+### Modifié
+- Aucun changement d'équilibrage ni de sauvegarde.
+
 ## v4.5.8 « La Nécromancienne (1/2) »
 
 Version affichée dans les Options : **v4.5.8**
