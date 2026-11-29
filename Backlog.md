@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.5.6 « Le Nécromancien (1/2) »**
+Version actuelle du jeu : **v4.5.7 « Le Nécromancien (2/2) »**
 
 Numérotation : rester en 4.5.x tant que x < 10.
 
@@ -786,6 +786,7 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 ### Règles pour chaque nouvelle classe
 - Par code tout ce qui peut l'être ; dépôt et sources vérifiés avant de demander une image.
 - Homme d'abord : référence Gemini, puis PixelLab (rotations, marche, attaque), une étape à la fois.
+- Une seule génération PixelLab par attaque ; la description ne parle que du mouvement.
 - Femme ensuite : corps fabriqué par code à partir de l'homme ; nouvelles coiffures femme dessinées par le joueur (aucune reprise d'office).
 - Équipements partagés : indiquer ce qui existe et ce qui reste à dessiner.
 - Cheveux à la couleur de l'aventurier. Essai à valider avant le code du jeu. Pas de calculs lourds à chaque image.
@@ -846,11 +847,13 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai à valider.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.5.7 « Le Nécromancien (2/2) » (prochain)
-- [ ] Homme : combat, victoire, fouille et construction.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## ✅ v4.5.7 « Le Nécromancien (2/2) »
+- Choix : gestes comme le Mage (une seule animation de lancer) ; sorts à la couleur du bâton légendaire, sinon verts ; crâne vert flottant pendant les gestes.
+- [x] Homme : combat, victoire, fouille et construction.
+- [x] Essai à valider.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.5.8 « La Nécromancienne (1/2) »
+## 🔜 v4.5.8 « La Nécromancienne (1/2) » (prochain)
 - [ ] Femme : corps par code, 5 nouvelles coiffures du joueur, marche, cavalière, case du menu.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 

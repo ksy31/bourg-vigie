@@ -1527,13 +1527,13 @@ function buildPgHero(cls,fem,id,eq,coif,col){const pa=cls==='Pa',vo=cls==='V',as
  // poses de profil : case plus large, ancrée au même point au sol (x=74, y=136)
  // Paladin : son axe est à x=80 (image de marche centrée dans la case 160)
  // Voleur : 24 poses (an), même ancre que le Paladin (x=80)
- const A=PG_A.w,an=vo?PG_VA.p.length:PG_A.n,atx=ne?tex:mg?pxTex(mActSheet(id,eq,coif,hair,fem),PG_MCOLS):pxTex(vo||as?vActSheet(eq,id,coif,hair,fem,as):pa?paActSheet(id,eq,coif,fem,col):pgActSheet(id,eq,fem,coif,col),vo||as?PG_VCOLS:an),geoA=ne?mesh.geometry:mg?new TH.PlaneGeometry(PG_MW*u,PG_MW*u).translate(8*u,86*u,0):new TH.PlaneGeometry(A*u,A*u).translate((A/2-(pa||vo||as?80:74))*u,(A/2-(A-136))*u,0);
- if(ne){}else if(vo||as){atx.repeat.y=1/Math.ceil(an/PG_VCOLS);atx.offset.y=1-atx.repeat.y}else if(mg){atx.repeat.y=.5;atx.offset.y=.5}
+ const A=PG_A.w,an=vo?PG_VA.p.length:PG_A.n,atx=mg||ne?pxTex(mActSheet(id,eq,coif,hair,fem,ne),PG_MCOLS):pxTex(vo||as?vActSheet(eq,id,coif,hair,fem,as):pa?paActSheet(id,eq,coif,fem,col):pgActSheet(id,eq,fem,coif,col),vo||as?PG_VCOLS:an),geoA=mg||ne?new TH.PlaneGeometry(PG_MW*u,PG_MW*u).translate(8*u,86*u,0):new TH.PlaneGeometry(A*u,A*u).translate((A/2-(pa||vo||as?80:74))*u,(A/2-(A-136))*u,0);
+ if(vo||as){atx.repeat.y=1/Math.ceil(an/PG_VCOLS);atx.offset.y=1-atx.repeat.y}else if(mg||ne){atx.repeat.y=.5;atx.offset.y=.5}
  mat.userData.alt=[tex,atx];mat.userData.geos=[mesh.geometry,geoA];
  m.userData={legs:lg,arms:ar,T:G0(),body:G0(),cls,fem,orb:null,H:0,mesh,piv,tex,atx,geoW:mesh.geometry,geoA,mat,ham,pg:1,pa,vo,as,mg,ne,hair,an};return m}
 // affiche la pose d'action (o.act) ou revient au sprite de marche ; petit saut de victoire
 function pgApply(o,h,tm){const u=o.m.userData,act=o.act;u.mesh.geometry=act!=null?u.geoA:u.geoW;
- if(act!=null){u.mat.map=u.atx;if(u.vo||u.as||u.mg){const n=u.mg?PG_MCOLS:PG_VCOLS;u.atx.offset.set(act%n/n,1-(1+(act/n|0))*u.atx.repeat.y)}else u.atx.offset.x=act/u.an}else if(u.mat.map===u.atx)u.mat.map=u.tex;
+ if(act!=null){u.mat.map=u.atx;if(u.vo||u.as||u.mg||u.ne){const n=u.mg||u.ne?PG_MCOLS:PG_VCOLS;u.atx.offset.set(act%n/n,1-(1+(act/n|0))*u.atx.repeat.y)}else u.atx.offset.x=act/u.an}else if(u.mat.map===u.atx)u.mat.map=u.tex;
  if(!ride(h)){const win=o.af===12&&h.st!=='fight';if(!win)o.vs=null;else if(o.vs==null)o.vs=tm;const t=win?tm-o.vs:9;u.piv.position.set(0,t<1?Math.abs(Math.sin(t*PI/.5))*16*PXSZ/PXH*PG_S:0,0)}}
 function mkPxHammer(){const cv=document.createElement('canvas');cv.width=12;cv.height=16;const x=cv.getContext('2d');
  for(let y=0;y<16;y++)for(let i=0;i<12;i++){let c=null;if(y<5&&i>=1&&i<=10){c=(y===0||y===4||i===1||i===10)?'#1e1426':y===1?'#c8ccd8':y===3?'#5a5f6e':'#8a8fa0'}else if(y>=5&&i>=4&&i<=7){c=(i===4||i===7||y===15)?'#1e1426':i===5?'#8a5a30':'#5a3a1c'}if(c){x.fillStyle=c;x.fillRect(i,y,1,1)}}
@@ -1730,7 +1730,7 @@ function lootFx(h,tm,x,y,z){const tx=x+5,gy=y+(ride(h)?HS*RDY():0),s=fxSp('coin'
  fxAdd(s,tm,1,(p,s)=>{s.position.set(tx+(x+.6-tx)*p,gy+.8+Math.sin(PI*p)*2.4,z);s.scale.set(Math.max(.15,Math.abs(Math.cos(p*10))),1,1);s.material.opacity=1-p*p});
  fxAdd(m,tm,.7,(p,s)=>{s.position.y=gy+.9+p*1.8;s.material.opacity=1-p})}
 function thFx(o,h,tm,x,y,z){const ts=o.ths;if(!ts||!ts.length||tm-(o.pt||0)<.3||FXL.length>36)return;o.pt=tm;const c=(o.pc=(o.pc||0)+1),th=ts[c%ts.length],q=THP[th-1],cl=c&2?q.g:q.t,up=th===6?-1.2:th===2?0:1.4,s=fxSp('mote',.5,.5,x+(Math.random()-.5)*2.6,y+(ride(h)?HS*RDY():0)+.6+Math.random()*3.2,z+(Math.random()-.5)*2.6);s.material.color.setRGB(cl[0]/255,cl[1]/255,cl[2]/255);const y0=s.position.y;fxAdd(s,tm,.9,(p,s)=>{s.position.y=y0+up*p;s.material.opacity=1-p})}
-function heroFx(o,h,fg,tm,x,y,z){let th=0,n0=0;if(fg&&o.m.userData.mg){const w=pgVar((h.eq||{}).w,h.id);if(w>10){th=w-10;n0=FXL.length}}heroFx0(o,h,fg,tm,x,y,z);if(th)for(let i=n0;i<FXL.length;i++)FXL[i].th=th}
+function heroFx(o,h,fg,tm,x,y,z){let th=0,n0=0;if(fg&&(o.m.userData.mg||o.m.userData.ne)){const w=pgVar((h.eq||{}).w,h.id);if(w>10){th=w-10;n0=FXL.length}}heroFx0(o,h,fg,tm,x,y,z);if(th)for(let i=n0;i<FXL.length;i++)FXL[i].th=th}
 function heroFx0(o,h,fg,tm,x,y,z){
  if(o.lf&&!fg){if(h.loot)o.vt=tm;else o.ft=tm}o.lf=fg;o.fr=!fg&&!h.loot&&((h.hurt&&h.st==='back')||(o.ft&&tm-o.ft<3));
  if(fg&&h.spc&&!o.cs){o.cs=1;spellFx(h,o,tm,x,y,z)}if(!h.spc)o.cs=0;

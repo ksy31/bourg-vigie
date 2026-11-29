@@ -1,5 +1,20 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.5.7 « Le Nécromancien (2/2) »
+
+Version affichée dans les Options : **v4.5.7**
+
+### Ajouté
+- Nécromancien homme en action : garde, lancer de sort bâton tendu, bâton levé au ciel (pluie et sorts de classe), victoire bâton brandi avec éclat (vert sans bâton légendaire), fouille et construction au marteau.
+- Sur ces gestes : les 5 coiffures, la couleur des cheveux, les tenues et les 10 tenues légendaires, les 21 bâtons. Le crâne vert flotte et suit la tête (caché si le bâton ou la tenue est légendaire).
+- Bâton légendaire : les sorts du nouveau Nécromancien prennent sa couleur ; sinon ils restent verts.
+
+### Corrigé
+- Le Nécromancien ne reste plus en pose d'attente pendant les combats, la fouille et la construction.
+
+### Modifié
+- Construction : le Nécromancien enchaîne les coups sans revenir debout.
+
 ## v4.5.6 « Le Nécromancien (1/2) »
 
 Version affichée dans les Options : **v4.5.6**
