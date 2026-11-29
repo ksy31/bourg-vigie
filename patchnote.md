@@ -1,5 +1,21 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.6.3 « La Rôdeuse (2/2) »
+
+Version affichée dans les Options : **v4.6.3**
+
+### Ajouté
+- Gestes de la Rôdeuse : garde, tir à l'arc (bandage et lâcher pour ses 4 attaques), victoire arc levé, fouille un genou au sol, construction au marteau en position de combat.
+- Les 5 coiffures, les 21 tenues et les 21 arcs (effets légendaires compris) suivent les gestes ; le bras et l'arc passent devant les cheveux.
+- Pendant un sort, elle brandit son arc (pose de victoire).
+
+### Corrigé
+- Fine natte de profil : la natte est entière, jusqu'à la hanche (marche et cavalière).
+- Queue à liens de dos et de profil : suppression d'un pixel rose.
+
+### Modifié
+- Aucun changement d'équilibrage ni de sauvegarde.
+
 ## v4.6.2 « La Rôdeuse (1/2) »
 
 Version affichée dans les Options : **v4.6.2**
