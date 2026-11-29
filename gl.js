@@ -1527,13 +1527,13 @@ function buildPgHero(cls,fem,id,eq,coif,col){const rd=cls==='R',pa=cls==='Pa',vo
  // poses de profil : case plus large, ancrée au même point au sol (x=74, y=136)
  // Paladin : son axe est à x=80 (image de marche centrée dans la case 160)
  // Voleur : 24 poses (an), même ancre que le Paladin (x=80)
- const A=PG_A.w,an=vo?PG_VA.p.length:PG_A.n,atx=rd?tex:mg||ne?pxTex(mActSheet(id,eq,coif,hair,fem,ne),PG_MCOLS):pxTex(vo||as?vActSheet(eq,id,coif,hair,fem,as):pa?paActSheet(id,eq,coif,fem,col):pgActSheet(id,eq,fem,coif,col),vo||as?PG_VCOLS:an),geoA=rd?mesh.geometry:mg||ne?new TH.PlaneGeometry(PG_MW*u,PG_MW*u).translate(8*u,86*u,0):new TH.PlaneGeometry(A*u,A*u).translate((A/2-(pa||vo||as?80:74))*u,(A/2-(A-136))*u,0);
- if(vo||as){atx.repeat.y=1/Math.ceil(an/PG_VCOLS);atx.offset.y=1-atx.repeat.y}else if(mg||ne){atx.repeat.y=.5;atx.offset.y=.5}
+ const A=PG_A.w,an=vo?PG_VA.p.length:PG_A.n,atx=rd?pxTex(rActSheet(id,eq,coif,hair),PG_MCOLS):mg||ne?pxTex(mActSheet(id,eq,coif,hair,fem,ne),PG_MCOLS):pxTex(vo||as?vActSheet(eq,id,coif,hair,fem,as):pa?paActSheet(id,eq,coif,fem,col):pgActSheet(id,eq,fem,coif,col),vo||as?PG_VCOLS:an),geoA=rd?new TH.PlaneGeometry(PG_RW*u,PG_RH*u).translate((PG_RW-cw)/2*u,PG_RH*u/2-(PG_RH-feet)*u,0):mg||ne?new TH.PlaneGeometry(PG_MW*u,PG_MW*u).translate(8*u,86*u,0):new TH.PlaneGeometry(A*u,A*u).translate((A/2-(pa||vo||as?80:74))*u,(A/2-(A-136))*u,0);
+ if(vo||as){atx.repeat.y=1/Math.ceil(an/PG_VCOLS);atx.offset.y=1-atx.repeat.y}else if(mg||ne){atx.repeat.y=.5;atx.offset.y=.5}else if(rd){atx.repeat.y=1/3;atx.offset.y=2/3}
  mat.userData.alt=[tex,atx];mat.userData.geos=[mesh.geometry,geoA];
  m.userData={legs:lg,arms:ar,T:G0(),body:G0(),cls,fem,orb:null,H:0,mesh,piv,tex,atx,geoW:mesh.geometry,geoA,mat,ham,pg:1,rd,pa,vo,as,mg,ne,hair,an};return m}
 // affiche la pose d'action (o.act) ou revient au sprite de marche ; petit saut de victoire
 function pgApply(o,h,tm){const u=o.m.userData,act=o.act;u.mesh.geometry=act!=null?u.geoA:u.geoW;
- if(act!=null){u.mat.map=u.atx;if(u.vo||u.as||u.mg||u.ne){const n=u.mg||u.ne?PG_MCOLS:PG_VCOLS;u.atx.offset.set(act%n/n,1-(1+(act/n|0))*u.atx.repeat.y)}else u.atx.offset.x=act/u.an}else if(u.mat.map===u.atx)u.mat.map=u.tex;
+ if(act!=null){u.mat.map=u.atx;if(u.vo||u.as||u.mg||u.ne||u.rd){const n=u.mg||u.ne||u.rd?PG_MCOLS:PG_VCOLS;u.atx.offset.set(act%n/n,1-(1+(act/n|0))*u.atx.repeat.y)}else u.atx.offset.x=act/u.an}else if(u.mat.map===u.atx)u.mat.map=u.tex;
  if(!ride(h)){const win=o.af===12&&h.st!=='fight';if(!win)o.vs=null;else if(o.vs==null)o.vs=tm;const t=win?tm-o.vs:9;u.piv.position.set(0,t<1?Math.abs(Math.sin(t*PI/.5))*16*PXSZ/PXH*PG_S:0,0)}}
 function mkPxHammer(){const cv=document.createElement('canvas');cv.width=12;cv.height=16;const x=cv.getContext('2d');
  for(let y=0;y<16;y++)for(let i=0;i<12;i++){let c=null;if(y<5&&i>=1&&i<=10){c=(y===0||y===4||i===1||i===10)?'#1e1426':y===1?'#c8ccd8':y===3?'#5a5f6e':'#8a8fa0'}else if(y>=5&&i>=4&&i<=7){c=(i===4||i===7||y===15)?'#1e1426':i===5?'#8a5a30':'#5a3a1c'}if(c){x.fillStyle=c;x.fillRect(i,y,1,1)}}

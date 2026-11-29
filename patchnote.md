@@ -1,5 +1,17 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.6.1 « Le Rôdeur (2/2) »
+
+Version affichée dans les Options : **v4.6.1**
+
+### Ajouté
+- Gestes du Rôdeur homme : garde, tir à l'arc (bandage et lâcher pour ses 4 attaques), victoire arc levé, fouille un genou au sol, construction au marteau en position de combat.
+- Les 5 coiffures, les 21 tenues et les 21 arcs (effets légendaires compris) suivent les gestes.
+- Pendant un sort, il brandit son arc (pose de victoire).
+
+### Modifié
+- Aucun changement d'équilibrage ni de sauvegarde.
+
 ## v4.6.0 « Le Rôdeur (1/2) »
 
 Version affichée dans les Options : **v4.6.0**

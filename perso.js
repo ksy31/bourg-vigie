@@ -150,7 +150,7 @@ const pgFile=k=>'perso_'+(/^(f|pa|v|as|m|ne|r)_/.test(k)?k:'g_'+k)+'.png';
 const PG_FEET=120,PG_AX=56,PG_S=66/112;
 // emplacement de PXF -> image source (0-5 face, 6-11 dos, 12-17 profil ; face 2 et dos 8 = pose d'attente)
 const PG_SLOT=(()=>{const a=new Array(29).fill(2);[[0,1,2,3,4,5],[6,7,8,9,10,11],[12,13,14,15,16,17]].forEach((l,v)=>l.forEach((k,i)=>{a[[[1,2,15,16,17,18],[4,5,19,20,21,22],[23,24,25,26,27,28]][v][i]]=k}));a[3]=a[8]=8;return a})();
-function pgLoad(){if(!PG.on||typeof document==='undefined'||typeof Image==='undefined')return;const N=['corps','epee','bouclier','epaul','act','act_epee','act_bouclier','act_epaul','f_corps','f_epaul','f_act','f_act_epaul','tetes','f_tetes','pa_corps','pa_tetes','pa_act','pa_f_corps','pa_f_tetes','pa_f_act','v_corps','v_f_corps','v_dague','v_epaul','v_act','v_actp','v_actd','v_f_act','v_f_actp','as_corps','as_act','as_actp','as_f_corps','as_f_act','as_f_actp',...(PG.sel.includes('M0')?['m_corps','m_leg','m_act','m_actleg']:[]),...(PG.sel.includes('M1')?['m_f_corps','m_f_leg','m_f_act','m_f_actleg']:[]),...(PG.sel.some(k=>k[0]==='M')?['m_baton','m_selle','m_actbaton']:[]),...(PG.sel.includes('Ne0')?['ne_corps','ne_leg','ne_act','ne_actleg']:[]),...(PG.sel.includes('Ne1')?['ne_f_corps','ne_f_leg','ne_f_act','ne_f_actleg']:[]),...(PG.sel.some(k=>k.startsWith('Ne'))?['ne_baton','ne_selle','ne_actbaton']:[]),...(PG.sel.includes('R0')?['r_corps','r_tetes','r_epaul','r_arc','r_mat']:[])]; /* planches du Mage et de la Mage : seulement s'ils sont cochés */ let n=0;
+function pgLoad(){if(!PG.on||typeof document==='undefined'||typeof Image==='undefined')return;const N=['corps','epee','bouclier','epaul','act','act_epee','act_bouclier','act_epaul','f_corps','f_epaul','f_act','f_act_epaul','tetes','f_tetes','pa_corps','pa_tetes','pa_act','pa_f_corps','pa_f_tetes','pa_f_act','v_corps','v_f_corps','v_dague','v_epaul','v_act','v_actp','v_actd','v_f_act','v_f_actp','as_corps','as_act','as_actp','as_f_corps','as_f_act','as_f_actp',...(PG.sel.includes('M0')?['m_corps','m_leg','m_act','m_actleg']:[]),...(PG.sel.includes('M1')?['m_f_corps','m_f_leg','m_f_act','m_f_actleg']:[]),...(PG.sel.some(k=>k[0]==='M')?['m_baton','m_selle','m_actbaton']:[]),...(PG.sel.includes('Ne0')?['ne_corps','ne_leg','ne_act','ne_actleg']:[]),...(PG.sel.includes('Ne1')?['ne_f_corps','ne_f_leg','ne_f_act','ne_f_actleg']:[]),...(PG.sel.some(k=>k.startsWith('Ne'))?['ne_baton','ne_selle','ne_actbaton']:[]),...(PG.sel.includes('R0')?['r_corps','r_tetes','r_epaul','r_arc','r_mat','r_act','r_actarc','r_actmat']:[])]; /* planches du Mage et de la Mage : seulement s'ils sont cochés */ let n=0;
  for(const k of N){const im=new Image();im.onload=()=>{PG.img[k]=im;if(++n===N.length){try{const px=m=>{const c=pgCv(m.width,m.height),x=c.getContext('2d');x.drawImage(m,0,0);return x.getImageData(0,0,c.width,c.height)};PG.d=px(PG.img.corps);PG.a=px(PG.img.act);PG.fd=px(PG.img.f_corps);PG.fa=px(PG.img.f_act);PG.tg=px(PG.img.tetes);if(PG.img.r_tetes)PG.rt=px(PG.img.r_tetes);PG.tf=px(PG.img.f_tetes);PG.pd=px(PG.img.pa_corps);PG.pt=px(PG.img.pa_tetes);PG.px=px(PG.img.pa_act);PG.pfd=px(PG.img.pa_f_corps);PG.pft=px(PG.img.pa_f_tetes);PG.pfx=px(PG.img.pa_f_act);PG.vd=px(PG.img.v_corps);PG.vfd=px(PG.img.v_f_corps);PG.vac=px(PG.img.v_act);PG.vap=px(PG.img.v_actp);PG.vfac=px(PG.img.v_f_act);PG.vfap=px(PG.img.v_f_actp);PG.asfd=px(PG.img.as_f_corps);PG.asfac=px(PG.img.as_f_act);PG.asfap=px(PG.img.as_f_actp);PG.asd=px(PG.img.as_corps);PG.asac=px(PG.img.as_act);PG.asap=px(PG.img.as_actp);if(PG.img.m_corps){PG.md=px(PG.img.m_corps);PG.mad=px(PG.img.m_act)}if(PG.img.ne_corps){PG.ned=px(PG.img.ne_corps);PG.nead=px(PG.img.ne_act)}if(PG.img.ne_f_corps){PG.nfd=px(PG.img.ne_f_corps);PG.nfad=px(PG.img.ne_f_act)}if(PG.img.m_f_corps){PG.mfd=px(PG.img.m_f_corps);PG.mfad=px(PG.img.m_f_act)}PG.ready=true}catch(e){}}};im.src=pgFile(k)}}
 const pgCv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const pgUse=(cls,fem)=>PG.ready&&!!PG.dep&&PG.sel.includes(cls+(fem?1:0));
@@ -196,7 +196,7 @@ function pgRideSheet(walk,act,id,eq,fem){const{cw,ch}=PG_M,D=fem?PG.fa:PG.a,Y=PG
  PG_SLOT.forEach((k,i)=>cx.drawImage(views[i>=23?1:[3,4,5,8,19,20,21,22].includes(i)?2:0],i*cw,0));return cv}
 // image d'action à afficher (null : marche ou attente). o.af et o.fs viennent de heroFx
 function pgPose(o,h,mv,fg,tm,onHorse){
- if(o.m.userData.rd)return null; // v4.6.0 : Rôdeur, gestes prévus en v4.6.1
+ if(o.m.userData.rd)return rPose(o,h,mv,fg,tm,onHorse); // v4.6.0 : Rôdeur, gestes prévus en v4.6.1
  if(o.m.userData.mg||o.m.userData.ne){if(onHorse)return null;if(o.af===12)return PG_MCELL[17+((tm/.15|0)&1)]; // victoire : bâton brandi, l'éclat scintille
   const p=fg&&o.af===11?2:pgPose0(o,h,mv,fg,tm,onHorse);return p==null?null:PG_MCELL[p]} // pluie : bâton levé au ciel
  if(fg&&!onHorse&&o.af===11&&o.m.userData.as)return 4; // Assassin : fente pendant son attaque bondissante
@@ -347,4 +347,33 @@ function rSheet(id,eq,coif,hair){const w=PG_R.cw,cf=Math.max(0,Math.min(4,coif|0
  PG_SLOT.forEach((k,i)=>cx.drawImage(done[k]||(done[k]=rFrame(k,cf,av,wv,hair)),i*w,0));return cv}
 function rRideSheet(eq,id,coif,hair){const w=PG_R.cw,cf=Math.max(0,Math.min(4,coif|0)),av=pgVar(eq.a,id),wv=pgVar(eq.w,id),cv=pgCv(w*PG_SLOT.length,w),cx=cv.getContext('2d'),views=[0,1,2].map(v=>rFrame(18+v,cf,av,wv,hair));
  PG_SLOT.forEach((k,i)=>cx.drawImage(views[i>=23?1:[3,4,5,8,19,20,21,22].includes(i)?2:0],i*w,0));return cv}
+// v4.6.1 : gestes du Rôdeur. Planches en colonnes rognées ; ligne = tenue (r_act), arc (r_actarc) ou tenue légendaire (r_actmat).
+// dos : l'arc est dans le dos (fouille, construction) ; tete : décalage de la tête (image de marche 15) et des épaulières
+// cases : 0-1 garde, 2 montée, 3 bandage, 4 arc bandé, 5-6 lâcher, 7-9 victoire, 10 il se baisse, 11-12 fouille, 13-17 marteau
+const PG_RA={"dos":[0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1],"tete":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,6],[0,12],[0,12],[0,0],[0,0],[0,0],[0,0],[0,0]],"corps":[[0,57,96,42,40],[57,57,96,42,40],[114,57,96,42,40],[171,57,96,42,40],[228,57,96,42,40],[285,57,96,42,40],[342,57,96,42,40],[399,57,96,42,40],[456,57,96,42,40],[513,57,96,42,40],[570,60,92,42,46],[630,60,86,42,52],[690,60,86,42,52],[750,57,96,42,40],[807,57,96,42,40],[864,57,96,42,40],[921,57,96,42,40],[978,57,96,42,40]],"dessus":[0,0,[1035,18,17,84,92],[1053,21,13,89,82],[1074,21,13,89,82],[1095,21,13,89,82],[1116,21,13,89,82],[1137,72,28,50,73],[1209,68,39,50,62],[1277,68,39,50,62],[1345,65,43,50,79],[1410,54,49,50,85],[1464,60,46,50,85],[1524,68,61,50,40],[1592,61,69,50,32],[1653,93,48,50,53],[1746,94,50,50,73],[1840,82,46,50,55]],"top":[0,0,[1922,44,24,57,84],[1966,38,18,58,82],[2004,32,18,52,82],[2036,29,18,52,82],[2065,28,18,52,82],[2093,8,6,112,73],[2101,8,6,105,62],[2109,8,6,105,62],0,0,0,0,0,0,0,0],"arc":[[0,42,84,74,56],[42,42,84,74,58],[84,39,88,79,50],[123,44,88,87,41],[167,50,84,79,44],[217,41,85,88,42],[258,41,88,87,40],[299,52,82,93,29],[351,53,85,85,14],[404,54,84,85,17],[458,64,76,31,49],[522,64,74,31,56],[586,64,78,31,54],[650,64,76,31,49],[714,64,79,31,45],[778,64,74,31,50],[842,62,78,33,47],[904,64,78,31,48]],"der":[[0,75,93,25,49],[75,75,98,25,44],[150,75,93,25,49],[225,74,95,26,47],[299,75,98,25,44],[374,75,90,25,52],[449,74,93,26,49],[523,75,93,25,49],[598,75,93,25,49],[673,75,90,25,52],[748,75,93,25,49],[823,74,95,26,47],[897,75,90,25,52],[972,75,93,25,49],[1047,75,93,25,49],[1122,74,95,26,47],[1196,75,98,25,44],[1271,75,90,25,52]],"dev":[[1346,46,87,17,47],[1392,51,79,17,56],[1443,50,88,17,47],[1493,51,83,17,49],[1544,51,79,17,56],[1595,50,88,17,47],[1645,45,83,17,50],[1690,46,87,17,47],[1736,50,88,17,47],[1786,50,88,17,47],[1836,46,87,17,50],[1882,51,83,17,58],[1933,50,88,17,56],[1983,46,87,17,47],[2029,50,88,17,47],[2079,51,83,17,49],[2130,51,79,17,56],[2181,50,88,17,47]],"H":[96,88,98]};
+const PG_RW=160,PG_RH=144;
+function rActFrame(n,cf,av,wv,hair){const o=pgCv(PG_RW,PG_RH),x=o.getContext('2d'),[tx,ty]=PG_RA.tete[n],
+  pose=(img,q,row,H)=>{const c=PG_RA[q][n];if(c){const[sx,w,h,bx,by]=c;x.drawImage(img,sx,row*PG_RA.H[H],w,h,bx,by,w,h)}},
+  arc=()=>pose(PG.img.r_actarc,'arc',wv,1);
+ if(av>10)pose(PG.img.r_actmat,'der',av-11,2);
+ if(PG_RA.dos[n])arc();
+ pose(PG.img.r_act,'corps',av,0);
+ x.drawImage(pgPaint(PG.rt,15*112,cf*256,15*112,cf*256+128,112,128,0,0,hair),16+tx,16+ty);
+ pose(PG.img.r_act,'dessus',av,0);
+ if(!PG_RA.dos[n])arc();
+ pose(PG.img.r_act,'top',av,0);
+ if(av>3)x.drawImage(PG.img.r_epaul,15*112,(av-4)*128,112,128,16+tx,16+ty,112,128);
+ if(av>10)pose(PG.img.r_actmat,'dev',av-11,2);
+ return o}
+function rActSheet(id,eq,coif,hair){const cf=Math.max(0,Math.min(4,coif|0)),av=pgVar(eq.a,id),wv=pgVar(eq.w,id),n=PG_RA.tete.length,cv=pgCv(PG_RW*PG_MCOLS,PG_RH*Math.ceil(n/PG_MCOLS)),cx=cv.getContext('2d');
+ for(let k=0;k<n;k++)cx.drawImage(rActFrame(k,cf,av,wv,hair),k%PG_MCOLS*PG_RW,(k/PG_MCOLS|0)*PG_RH);
+ return cv}
+// case à afficher (null : marche ou attente)
+function rPose(o,h,mv,fg,tm,onHorse){if(onHorse)return null;
+ const a=o.af,s=o.fs||0,vic=a===12;if(!vic)o.rv=null;
+ if(vic){if(o.rv==null)o.rv=tm;return tm-o.rv<.11?7:8+((tm/.15|0)&1)}
+ if(fg)return a===6?(s<.05?2:s<.1?3:4):a===9?(s<.12?5:6):a===14?8+((tm/.15|0)&1):(tm%.8)<.4?0:1;
+ if(a===7&&o.cr){if(o.rf==null||tm-o.rl>.5)o.rf=tm;o.rl=tm;const t=tm-o.rf;return t<.13?10:(t-.13)%.46<.26?11:12}
+ if(o.bl&&!mv){let t=(tm+h.id*.13)%.68;const D=[.22,.14,.05,.16,.11];for(let i=0;i<5;i++){if(t<D[i])return 13+i;t-=D[i]}return 17}
+ return null}
 pgLoad();
