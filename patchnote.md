@@ -1,6 +1,18 @@
 # Patchnotes — Bourg-Vigie
 
-## v4.6.8 « Grand écran et mode PC »
+## v4.6.9 « Graphismes Ultra »
+
+Version affichée dans les Options : **v4.6.9**
+
+### Ajouté
+- Qualité **Ultra** (3D, PC uniquement), à choisir avec le bouton ⚙️ : toutes les lumières sont calculées (ombres pour les plus proches : 7 à 12 selon la carte graphique), résolution native (au moins 1,5×) sans flou en haut et en bas, ombres plus fines, halo lumineux renforcé.
+- Retour automatique en Haute si le PC ne prend pas en charge l’Ultra ou perd l’affichage.
+- Le compteur fps indique aussi le nombre de lumières calculées.
+
+### Modifié
+- Le mode Auto ne choisit jamais l’Ultra. Les autres qualités, l’équilibrage et la sauvegarde ne changent pas.
+
+ Grand écran et mode PC »
 
 Version affichée dans les Options : **v4.6.8**
 

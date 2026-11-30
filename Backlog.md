@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.6.8 « Grand écran et mode PC »**
+Version actuelle du jeu : **v4.6.9 « Graphismes Ultra »**
 
 Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
@@ -908,14 +908,12 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Mode PC automatique : carte 3/4, journal 1/4.
 - [ ] Essai sur le Z Fold 3 déplié et sur PC.
 
-## 🔜 v4.6.9 « Graphismes Ultra » (prochain)
-- [ ] Qualité Ultra réservée au PC (3D) : toutes les lumières calculées (ombres sur les plus proches seulement, limite de la carte graphique).
-- [ ] Netteté maximale (résolution native, anticrénelage).
-- [ ] Ombres plus fines (soleil et torches) et plus de lumières avec ombres.
-- [ ] Halo lumineux (bloom) autour des flammes et fenêtres.
+## ✅ v4.6.9 « Graphismes Ultra »
+- [x] Qualité Ultra réservée au PC (3D) : toutes les lumières calculées, ombres sur les plus proches.
+- [x] Netteté maximale, ombres plus fines, halo lumineux renforcé.
+- [ ] Essai sur un vrai PC (fluidité, rendu).
 
-
-## v4.7.0 « Le Chasseur (1/2) »
+## 🔜 v4.7.0 « Le Chasseur (1/2) » (prochain)
 - [ ] Homme : référence, rotations, marche, coiffures (5), cavalier, case du menu « Personnage ». Équipement : arc du Rôdeur.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 

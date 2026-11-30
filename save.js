@@ -9,7 +9,7 @@ function saveG(m){try{S.sat=Date.now();S.logs=logs.slice(0,20);localStorage.setI
 function toast(t,d){const e=$('toast');e.textContent=t;e.classList.toggle('lg',!!d);e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),d||2200)}
 // v4.0.5 : puce graphique perdue -> sauvegarde puis rechargement ; 2e perte rapprochee -> 2D
 const GPUWAIT=600000;
-function gpuLost(){if(gpuLost.on)return;gpuLost.on=1;const bg=document.hidden;try{if(!S.over)saveG()}catch(e){}
+function gpuLost(){if(gpuLost.on)return;gpuLost.on=1;try{if(localStorage.getItem('bvq')==='u')localStorage.setItem('bvq','h')}catch(e){}const bg=document.hidden;try{if(!S.over)saveG()}catch(e){}
  const go=()=>{try{const now=Date.now(),L=JSON.parse(localStorage.getItem('bvx')||'[]').filter(t=>now-t<GPUWAIT);if(!bg)L.push(now);localStorage.setItem('bvx',JSON.stringify(L));
    if(L.length>=4){toast('Affichage en panne : force l’arrêt de Chrome.',15000);return}
    if(L.length>=2)localStorage.setItem('bvr','2');if(!bg)localStorage.setItem('bvxm',L.length>=2?'2':'1')}catch(e){}
