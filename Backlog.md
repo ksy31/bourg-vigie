@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.6.4 « Correctif 3D → 2D »**
+Version actuelle du jeu : **v4.6.5 « Correctif chargement »**
 
 Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
@@ -891,58 +891,62 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Rechargement au passage de 3D à 2D, démarrage de secours en 2D.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.6.5 « Le Chasseur (1/2) » (prochain)
+## ✅ v4.6.5 « Correctif chargement »
+- [x] Sol du village peint par le processeur (blocage de 16 s mesuré avec diag.html).
+- [ ] Essai sur le Z Fold 3.
+
+## 🔜 v4.6.6 « Le Chasseur (1/2) » (prochain)
 - [ ] Homme : référence, rotations, marche, coiffures (5), cavalier, case du menu « Personnage ». Équipement : arc du Rôdeur.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.6.6 « Le Chasseur (2/2) »
+## v4.6.7 « Le Chasseur (2/2) »
 - [ ] Homme : combat, victoire, fouille et construction.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.6.7 « La Chasseuse (1/2) »
+## v4.6.8 « La Chasseuse (1/2) »
 - [ ] Femme : corps par code, 5 nouvelles coiffures du joueur, marche, cavalière, case du menu.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.6.8 « La Chasseuse (2/2) »
+## v4.6.9 « La Chasseuse (2/2) »
 - [ ] Femme : combat, victoire, fouille et construction.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.6.9 « Refonte du Voleur (1/2) »
+## v4.7.0 « Refonte du Voleur (1/2) »
 - [ ] Homme aux proportions du Guerrier : référence, rotations, marche, 5 coiffures, cavalier. Même tenue (cuir, cape, capuche rabattue, tête nue).
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.7.0 « Refonte du Voleur (2/2) »
+## v4.7.1 « Refonte du Voleur (2/2) »
 - [ ] Homme : combat, victoire, fouille et construction.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.7.1 « Refonte de la Voleuse (1/2) »
+## v4.7.2 « Refonte de la Voleuse (1/2) »
 - [ ] Femme : corps par code, 5 coiffures (reprise des dessins actuels à essayer d'abord), marche, cavalière.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.7.2 « Refonte de la Voleuse (2/2) »
+## v4.7.3 « Refonte de la Voleuse (2/2) »
 - [ ] Femme : combat, victoire, fouille et construction.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.7.3 « Boucliers à cheval »
+## v4.7.4 « Boucliers à cheval »
 - [ ] **Bouclier coupé à la taille à cheval :** Paladin homme, Guerrier, Guerrière. Par code, sans nouvelle image.
 - [ ] **Essai à valider** avant de toucher au code du jeu.
 - [ ] Essai sur le Z Fold 3.
 
-## v4.7.4 « Effets légendaires »
+## v4.7.5 « Effets légendaires »
 - [ ] **Effets légendaires du Voleur** (contour lumineux, particules, emblème, gemme, liseré de cape) à étudier pour le Guerrier, la Guerrière, le Paladin et la Paladine ; essai à valider.
 - [ ] Intégration des effets retenus, précalculés (aucun calcul lourd à chaque image).
 - [ ] Essai sur le Z Fold 3.
 
-## v4.7.5 « Cheveux longs »
+## v4.7.6 « Cheveux longs »
 - [ ] Coiffures longues pour la Guerrière et la Paladine, sans retirer les actuelles (dessins du joueur).
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.7.6 « Profil du Guerrier »
+## v4.7.7 « Profil du Guerrier »
 - [ ] Mesurer et comparer les profils du Guerrier, du Paladin, de la Guerrière et de la Paladine (constat v4.5.2 : visage du Guerrier 40 px de face, 22 de profil ; Assassin 27, Mage 29).
 - [ ] Retoucher les profils trop fins.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.7.7 « Légendaires de toutes les classes »
+## v4.7.8 « Légendaires de toutes les classes »
 - [ ] Faire pour toutes les classes comme pour le Mage (v4.5.2) : 10 tenues légendaires complètes (couleurs, motifs sur la tenue, forme de cape, col, épaulières, emblème de dos, matière animée qui en jaillit).
 - [ ] Même niveau pour les armes légendaires : forme propre à chacune et effets qui jaillissent de l'arme.
 - [ ] Essai à valider par classe, puis essai sur le Z Fold 3.

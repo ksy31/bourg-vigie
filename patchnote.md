@@ -1,5 +1,15 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.6.5 « Correctif chargement »
+
+Version affichée dans les Options : **v4.6.5**
+
+### Corrigé
+- Long blocage au lancement de la carte 2D (16 s mesurées sur mobile pour le dessin du village) : le sol du village est désormais peint par le processeur puis copié une seule fois. Gain à confirmer sur mobile.
+
+### Modifié
+- Aucun changement d'équilibrage ni de sauvegarde. Les releases prévues sont décalées d'un numéro.
+
 ## v4.6.4 « Correctif 3D → 2D »
 
 Version affichée dans les Options : **v4.6.4**

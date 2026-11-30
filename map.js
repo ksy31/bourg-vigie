@@ -390,8 +390,9 @@ function prop(q){const u=sc,x=q.x*u,y=q.y*u;cx.fillStyle='rgba(20,30,10,.25)';cx
  if(q.t==='b'){cx.fillStyle='#8a5a2e';cx.fillRect(x-.55*u,y-1.3*u,1.1*u,1.5*u);cx.strokeRect(x-.55*u,y-1.3*u,1.1*u,1.5*u);cx.fillStyle='#5a3a22';cx.fillRect(x-.55*u,y-.9*u,1.1*u,.15*u);cx.fillRect(x-.55*u,y-.3*u,1.1*u,.15*u);cx.fillStyle='#b98a52';cx.beginPath();cx.ellipse(x,y-1.3*u,.55*u,.22*u,0,0,7);cx.fill();cx.stroke()}
  else{cx.fillStyle='#b08850';cx.fillRect(x-.7*u,y-1.2*u,1.4*u,1.4*u);cx.strokeRect(x-.7*u,y-1.2*u,1.4*u,1.4*u);cx.strokeStyle='#7a5a30';cx.beginPath();cx.moveTo(x-.7*u,y-1.2*u);cx.lineTo(x+.7*u,y+.2*u);cx.moveTo(x+.7*u,y-1.2*u);cx.lineTo(x-.7*u,y+.2*u);cx.stroke()}}
 function buildVillage(u,rx,ry,x0,y0,w,h,CS){
- const c=VC.c||(VC.c=document.createElement('canvas'));c.width=Math.ceil(w*CS);c.height=Math.ceil(h*CS);
- const g=c.getContext('2d');g.setTransform(CS,0,0,CS,-x0*CS,-y0*CS);const R=rng(4242),px=T.x*sc,py=T.y*sc,s=sc;
+ // v4.6.5 : sol peint par le processeur (willReadFrequently) puis copié une seule fois : 16 s mesurées sur mobile
+ const c=document.createElement('canvas');c.width=Math.ceil(w*CS);c.height=Math.ceil(h*CS);
+ const g=c.getContext('2d',{willReadFrequently:true});g.setTransform(CS,0,0,CS,-x0*CS,-y0*CS);const R=rng(4242),px=T.x*sc,py=T.y*sc,s=sc;
  const rr=t=>1+.035*Math.sin(3*t+1.3)+.03*Math.sin(5*t+.4);
  const blob=f=>{g.beginPath();for(let i=0;i<=72;i++){const t=i/72*6.2832,r=rr(t)*f,x=px+Math.cos(t)*rx*r*s,y=py+Math.sin(t)*ry*r*s;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()};
  const cr=vgates(rx,ry);
@@ -421,6 +422,7 @@ function buildVillage(u,rx,ry,x0,y0,w,h,CS){
     if(!nx){g.strokeStyle='#6b4e30';g.lineWidth=.35*s;g.beginPath();g.moveTo(x,y-.7*s);g.lineTo(x2,y2-.7*s);g.moveTo(x,y-1.4*s);g.lineTo(x2,y2-1.4*s);g.stroke()}}}])}
  it.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
  for(let k=0;k<n;k+=1){const a=pts[k],o=Math.hypot(a[0]-T.x,a[1]-T.y);if(gp[k]||inGap(a[0],a[1],5))continue;const dx=(a[0]-T.x)/o,dy=(a[1]-T.y)/o,d=1.2+R()*2;tuft(g,(a[0]+dx*d)*s,(a[1]+dy*d)*s,s*(.8+R()*.5),R()<.5?'#5f8450':'#a9c98f')}
+ const o=VC.c||(VC.c=document.createElement('canvas'));o.width=c.width;o.height=c.height;o.getContext('2d').drawImage(c,0,0);c.width=c.height=0;
 }
 function villageGround(u,rx,ry){
  const k=[W,rx.toFixed(1),ry.toFixed(1),u.map(a=>a[2].i+a[1]).join(','),JSON.stringify(S.zp)+T.x+','+T.y].join('|'),pad=8,x0=(T.x-rx-pad)*sc,y0=(T.y-ry-pad)*sc,w=(2*rx+2*pad)*sc,h=(2*ry+2*pad)*sc,CS=Math.min(3,2400/Math.max(w,h));
