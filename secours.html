@@ -1,12 +1,19 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secours Bourg-Vigie</title></head>
 <body style="font:18px sans-serif;padding:16px">
-<h2>Récupérer ma sauvegarde</h2>
-<p>Cette page lit les données sans les modifier.</p>
+<h2>Secours Bourg-Vigie</h2>
+<p>Aucun bouton n’efface la partie, la gloire, le Top 10 ni les noms.</p>
 <p id="i"></p>
 <button id="d" style="font:inherit;padding:14px;width:100%">📥 Télécharger la sauvegarde</button>
+<p><button id="c" style="font:inherit;padding:14px;width:100%">1️⃣ Vider le cache du jeu</button></p>
+<p><button id="r" style="font:inherit;padding:14px;width:100%">2️⃣ Réglages par défaut (2D)</button></p>
+<p id="m"></p>
 <script>
 var o={};for(var n=0;n<localStorage.length;n++){var k=localStorage.key(n);if(/^bv/.test(k))o[k]=localStorage.getItem(k)}
 var t=JSON.stringify(o);
 document.getElementById('i').textContent=o.bvs?'Sauvegarde trouvée ('+Math.round(t.length/1024)+' Ko).':'Aucune sauvegarde de partie trouvée ici.';
 document.getElementById('d').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='bourg-vigie-sauvegarde.json';a.click()};
+function msg(t){document.getElementById('m').textContent=t}
+document.getElementById('c').onclick=async function(){try{if(navigator.serviceWorker){for(const r of await navigator.serviceWorker.getRegistrations())if(location.href.indexOf(r.scope)===0)await r.unregister()}
+ if(window.caches){for(const k of await caches.keys())if(/^bv-/.test(k))await caches.delete(k)}msg('✓ Cache vidé. Ferme tous les onglets du jeu et l’appli, puis relance.')}catch(e){msg('Échec : '+e.message)}};
+document.getElementById('r').onclick=function(){['bvq','bvth','bvm','bva','bvf','bvr','bvdbg','bvsafe','bvperso','bvsol','bvx','bvxm','bvboot'].forEach(function(k){localStorage.removeItem(k)});msg('✓ Réglages remis par défaut. Ferme tous les onglets du jeu et l’appli, puis relance.')};
 </script></body></html>
