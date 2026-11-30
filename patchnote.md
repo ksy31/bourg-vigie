@@ -1,6 +1,18 @@
 # Patchnotes — Bourg-Vigie
 
-## v4.6.7 « Torches et repos »
+## v4.6.8 « Grand écran et mode PC »
+
+Version affichée dans les Options : **v4.6.8**
+
+### Ajouté
+- Mode PC automatique (souris, écran large en paysage) : carte à gauche sur 3/4, journal à droite sur 1/4. Les autres onglets s’ouvrent dans la partie gauche.
+- Dézoom possible jusqu’à voir toute la carte quand la vue est plus basse que large.
+
+### Modifié
+- Z Fold déplié : la carte colle aux bords et s’arrête assez haut pour montrer le début du journal.
+- L’écran plié ne change pas. Aucun changement d’équilibrage ni de sauvegarde. Les releases prévues sont décalées ; le mode graphique Ultra est ajouté en v4.6.9.
+
+ Torches et repos »
 
 Version affichée dans les Options : **v4.6.7**
 

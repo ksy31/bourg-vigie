@@ -2149,7 +2149,7 @@ function init(){
   bindInput();ren.info.autoReset=false;K.ok=true;applyQ()}catch(e){K.fail=true;K.ok=false;if(window.ldHide)ldHide();try{if(glc&&glc.parentElement)glc.parentElement.removeChild(glc)}catch(_){}
   setTimeout(()=>{try{const t='3D indisponible : force l’arrêt de Chrome puis réessaie.';log(t);toast(t,8000)}catch(_){}},1200)}
  return K.ok}
-function resize(){if(!K.ok)return;const r=cv.getBoundingClientRect();if(!r.width)return;glc.style.width=r.width+'px';glc.style.height=(r.width*1.3)+'px';glc.style.left=(cv.offsetLeft+1)+'px';glc.style.top=(cv.offsetTop+1)+'px';ren.setSize(r.width,r.width*1.3,false);cam3.aspect=1/1.3;cam3.updateProjectionMatrix()}
+function resize(){if(!K.ok)return;const r=cv.getBoundingClientRect();if(!r.width)return;glc.style.width=r.width+'px';glc.style.height=r.height+'px';glc.style.left=(cv.offsetLeft+cv.clientLeft)+'px';glc.style.top=(cv.offsetTop+1)+'px';ren.setSize(r.width,r.height,false);cam3.aspect=r.width/r.height;cam3.updateProjectionMatrix()}
 let lt=0;
 function frame(){
  if(gpuLost.on)return true;
