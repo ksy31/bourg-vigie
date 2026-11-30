@@ -1,4 +1,7 @@
-function leave(h,z){h.gsp=0;h.z=z;const q=zr(z.n),a=Math.random()*6.283,r=Math.sqrt(Math.random());h.pt={x:z.x+(q[0]+Math.cos(a)*(q[2]-1.2)*r)*ZS,y:z.y+(q[1]+Math.sin(a)*(q[3]-.5)*r)*ZS};h.v=Math.hypot(h.pt.x-h.x,h.pt.y-h.y)/tt(Math.hypot(z.x-T.x,z.y-T.y)/MS);h.gw=roadWP(z);{const en=ventry(z);h.wp=(en?vpath(h,en):[]).concat(h.gw.map(p=>({x:p.x,y:p.y})))}h.st='go'}
+// v4.6.6 : on quitte la route à son point le plus proche de la rencontre (sans traverser une rivière), et on la reprend là au retour
+function roadCut(g,pt){let b=g.length-1,bd=1e9;g.forEach((p,k)=>{const d=Math.hypot(p.x-pt.x,p.y-pt.y);if(d>=bd)return;
+ for(let t=0;t<=d;t+=.5){const q=d?t/d:0;if(nearRiver(p.x+(pt.x-p.x)*q,p.y+(pt.y-p.y)*q,0))return}b=k;bd=d});return g.slice(0,b+1)}
+function leave(h,z){h.gsp=0;h.z=z;const q=zr(z.n),a=Math.random()*6.283,r=Math.sqrt(Math.random());h.pt={x:z.x+(q[0]+Math.cos(a)*(q[2]-1.2)*r)*ZS,y:z.y+(q[1]+Math.sin(a)*(q[3]-.5)*r)*ZS};h.v=Math.hypot(h.pt.x-h.x,h.pt.y-h.y)/tt(Math.hypot(z.x-T.x,z.y-T.y)/MS);let vr=1;{const full=roadWP(z),en=ventry(z),pre=en?vpath(h,en):[],len=g=>{let a=h,d=0;for(const p of pre.concat(g,[h.pt])){d+=Math.hypot(p.x-a.x,p.y-a.y);a=p}return d};h.gw=roadCut(full,h.pt);vr=len(h.gw)/(len(full)||1);h.v*=vr;h.wp=pre.concat(h.gw.map(p=>({x:p.x,y:p.y})))}h.st='go';return vr}
 const PRM=.8,PRL=.04,PRMIN=2,TVX=2,FGT=2,AUB=3,BL0=.55,BL1=.04,BL2=.03,blP=()=>Math.min(.95,BL0+BL1*S.spa+BL2*nl('S'));
 // v3.7.1 : gemmes (GDROP = chance par victoire), coût par niveau de sort (GCOST), réussite de l'enchantement = EN0 + EN1 × niveau du bâtiment + EN2 × niveau de l'Enchanteur
 const GDROP=.04,GCOST=[1,2,3,4,5],EN0=.5,EN1=.04,EN2=.03,enP=()=>Math.min(.95,EN0+EN1*(S.ench||0)+EN2*nl('N')),enL=h=>{const L=Math.min(5,S.ench||0);return !h.sp&&L>0&&(h.gem||0)>=GCOST[L-1]?L:0};
@@ -51,7 +54,7 @@ function guFix0(){const gl=S.guilds;if(!gl||!gl.length)return;for(let i=gl.lengt
 const gMates=h=>{const g=h.gu&&(S.guilds||[]).find(q=>q.id===h.gu);if(!g||!gAct(g))return[];return S.hero.filter(m=>m!==h&&m.gu===g.id&&m.st==='rest'&&!m.kg&&m.t<=GRDY&&!m.arm&&(!isNight()||m.bold>.55)).sort((a,b)=>a.t-b.t).slice(0,gsz()-1)};
 // v4.1.8 : rendez-vous de guilde (RDV secondes), trajet au rythme du plus lent, duels séparés, retour ensemble.
 // RDVF = places devant la Maison, GRF = écarts sur la route, GFF = écarts au lieu de combat.
-const RDV=60,RDVF=[[0,0],[-1.8,0],[1.8,0],[-.9,1.5],[.9,1.5],[2.7,1.5]],GRF=[[0,0],[1.7,.9],[-1.7,.9],[0,1.9],[1.7,-1.1],[-1.7,-1.1]],GFF=[[0,0],[-4,5.5],[4,-5.5],[-8,0],[8,0],[4,5.5]];
+const QG=3,RDV=60,RDVF=[[0,0],[-1.8,0],[1.8,0],[-.9,1.5],[.9,1.5],[2.7,1.5]],GRF=[[0,0],[1.7,.9],[-1.7,.9],[0,1.9],[1.7,-1.1],[-1.7,-1.1]],GFF=[[0,0],[-4,5.5],[4,-5.5],[-8,0],[8,0],[4,5.5]];
 function depart(h){const G=gMates(h);if(!G.length){leave(h,pick(h));return}
  const id=S.gpn=(S.gpn||0)+1,g=S.guilds.find(q=>q.id===h.gu),M=[h,...G],it=pickB(NE.C);
  M.forEach((m,i)=>{m.gp=id;m.gl=i?0:1;m.ret=0;m.gsp=0;m.tk=null;m.tl=[]});
@@ -68,10 +71,10 @@ function rdvTick(dt){const l=S.rdv;if(!l||!l.length)return;for(let i=l.length-1;
  if(P.length===1){const m=P[0];m.gp=0;m.gl=0;leave(m,pick(m))}else if(P.length)gstart(P)}}
 function gstart(M){const lead=M.find(m=>m.gl)||M[0],n=M.length,avg=M.reduce((s,m)=>s+power(m),0)/n*(1+GB*(n-1)),z=pick(lead,avg);
  if(z.boss){M.forEach(m=>{m.gp=0;m.gl=0;leave(m,pick(m))});return}
- const g=S.guilds.find(q=>q.id===lead.gu);let road=null,pt=null,slow=1e9;
- M.forEach((m,i)=>{m.gl=m===lead?1:0;m.gn=n;m.ret=0;m.tk=null;m.tl=[];leave(m,z);if(!i){road=m.gw.map(p=>({x:p.x,y:p.y}));pt={x:m.pt.x,y:m.pt.y}}
+ const g=S.guilds.find(q=>q.id===lead.gu);let road=null,pt=null,slow=1e9,r0=1;
+ M.forEach((m,i)=>{m.gl=m===lead?1:0;m.gn=n;m.ret=0;m.tk=null;m.tl=[];const r=leave(m,z);if(!i){r0=r;road=m.gw.map(p=>({x:p.x,y:p.y}));pt={x:m.pt.x,y:m.pt.y}}
   const a=GRF[i%GRF.length],f=GFF[i%GFF.length],en=ventry(z);m.pt={x:pt.x+f[0],y:pt.y+f[1]};m.gw=road.map(p=>({x:p.x+a[0],y:p.y+a[1]}));m.wp=(en?vpath(m,en):[]).concat(m.gw.map(p=>({x:p.x,y:p.y})));
-  m.v=Math.hypot(m.pt.x-m.x,m.pt.y-m.y)/tt(Math.hypot(z.x-T.x,z.y-T.y)/MS);slow=Math.min(slow,m.v*spf(m))});
+  m.v=Math.hypot(m.pt.x-m.x,m.pt.y-m.y)/tt(Math.hypot(z.x-T.x,z.y-T.y)/MS)*r0;slow=Math.min(slow,m.v*spf(m))});
  M.forEach(m=>m.gsp=slow);
  for(let j=0;j<AXG;j++)npcx('C');log(`${g?g.e+' '+g.n:'La guilde'} (${n}) part en expédition : ${z.sn||z.n}.`,'ok')}
 function garrive(h){const M=S.hero.filter(m=>m.gp===h.gp),n=M.length;arrive(h);if(h.en.el)h.en.d=M.reduce((s,m)=>s+power(m),0)/n*1.2;
@@ -144,6 +147,10 @@ function startRest(h){
  h.st='rest';h.sub=null;h.tk=null;
  h.t=Math.round((R(40,70)+(h.en?Math.round(h.en.d):0))*(h.home?1:2.5)*(1-.02*nl('A'))*Math.max(.5,1-.08*P.h)*(h.hurt?1.6:1));h.hurt=0;ui();
 }
+// v4.6.6 : file côte à côte, une place libre par aventurier, en avant du bâtiment s'il est tourné
+function qjoin(h,i){if(!busy(i))return;const it=itB(i),p=door(it),W=S.hero.filter(q=>q!==h&&q.st==='town'&&q.sub==='wait'&&q.tk&&q.tk.b===i);
+ for(let k=1;;k++){const x=p.x+(k%2?-1:1)*(QG+QG*Math.floor((k-1)/2));if(k<40&&W.some(q=>Math.abs(q.x-x)<QG*.6))continue;
+  let y=p.y;for(let j=0;j<20&&bhit(it,x,y,.8);j++)y+=.4;h.x=x;h.y=y;return}}
 function townTick(h,dt){
  if(h.sub==='rdv'){rdvWalk(h,dt);return}
  if(h.sub==='walk'||h.sub==='home'){
@@ -151,8 +158,8 @@ function townTick(h,dt){
   const vl=!!(h.vw&&h.vw.length),tg=vl?h.vw[0]:fin,dx=tg.x-h.x,dy=tg.y-h.y,d=Math.hypot(dx,dy),sp=WALK*dt;
   if(d<=sp){h.x=tg.x;h.y=tg.y;
    if(vl)h.vw.shift();
-   else if(h.sub==='home'){h.vk=null;const inn=h.home?null:S.pl.find(x=>x.e===NE.A);if(inn){h.tk={k:'inn',b:inn.i};const n=busy(inn.i);h.sub='wait';h.wt=S.t;if(n)h.x+=(n%2?-1:1)*(1.6+1.3*Math.floor((n-1)/2))}else startRest(h)}
-   else if(h.tk.k==='build'){h.vk=null;h.sub='bld'}else{h.vk=null;const n=busy(h.tk.b);h.sub='wait';h.wt=S.t;if(n)h.x+=(n%2?-1:1)*(1.6+1.3*Math.floor((n-1)/2))}
+   else if(h.sub==='home'){h.vk=null;const inn=h.home?null:S.pl.find(x=>x.e===NE.A);if(inn){h.tk={k:'inn',b:inn.i};qjoin(h,inn.i);h.sub='wait';h.wt=S.t}else startRest(h)}
+   else if(h.tk.k==='build'){h.vk=null;h.sub='bld'}else{h.vk=null;qjoin(h,h.tk.b);h.sub='wait';h.wt=S.t}
   }else{h.x+=dx/d*sp;h.y+=dy/d*sp}
  }else if(h.sub==='wait'){
   const i=h.tk.b;

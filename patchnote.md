@@ -1,6 +1,20 @@
 # Patchnotes — Bourg-Vigie
 
-## v4.6.5 « Correctif chargement »
+## v4.6.6 « Chemins et placements »
+
+Version affichée dans les Options : **v4.6.6**
+
+### Corrigé
+- Chemins : l'aventurier quitte la route près de la rencontre et la reprend au même endroit au retour (plus d'aller-retour jusqu'au milieu de la zone).
+- Combats (2D et 3D) : tous les aventuriers sont tournés vers l'est, de jour comme de nuit.
+- 3D : les étoiles de la bénédiction passent derrière les arbres.
+- 3D : les aventuriers restent de face dans la file et pendant l'interaction avec un bâtiment.
+- File d'attente (2D et 3D) : plus d'écart, et une même place n'est plus donnée deux fois.
+
+### Modifié
+- La marche est ralentie pour compenser le chemin plus court : un trajet dure environ autant qu'avant. Aucun changement de sauvegarde ; les trajets déjà en cours gardent leur ancien chemin. Les releases prévues sont décalées d'un numéro.
+
+ Correctif chargement »
 
 Version affichée dans les Options : **v4.6.5**
 
