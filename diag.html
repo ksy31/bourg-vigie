@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagnostic</title></head>
+<body style="font:18px sans-serif;padding:16px">
+<h2>Diagnostic Bourg-Vigie</h2>
+<p><button id="go" style="font:inherit;padding:14px;width:100%">▶️ Lancer le jeu avec journal</button></p>
+<p><button id="dl" style="font:inherit;padding:14px;width:100%">📥 Télécharger le journal</button></p>
+<p id="n"></p><pre id="v" style="font-size:11px;white-space:pre-wrap"></pre>
+<script id="spy" type="text/plain">
+(function(){var K='zzdiag',t0=Date.now(),L=[];try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+window.DG=function(m){L.push(((Date.now()-t0)/1000).toFixed(2)+'s '+m);if(L.length>400)L.splice(0,L.length-400);try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
+DG('=== lancement '+new Date().toLocaleTimeString()+' écran '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio);DG(navigator.userAgent);
+addEventListener('error',function(e){var x=e.target;DG('ERREUR '+(e.message||('fichier non chargé '+(x&&(x.src||x.href))))+' '+(e.filename||'').split('/').pop()+':'+(e.lineno||''))},true);
+addEventListener('unhandledrejection',function(e){DG('REJET '+e.reason)});
+['DOMContentLoaded','load','pagehide','beforeunload'].forEach(function(n){addEventListener(n,function(){DG('évènement '+n)})});
+document.addEventListener('visibilitychange',function(){DG('visibilité '+document.visibilityState)});
+['contextlost','webglcontextlost'].forEach(function(n){addEventListener(n,function(){DG('PERTE GRAPHIQUE '+n)},true)});
+var fr=0,last=performance.now(),max=0,beats=0;(function f(now){fr++;if(now-last>max)max=now-last;last=now;requestAnimationFrame(f)})(last);
+var iv=setInterval(function(){var m=performance.memory;DG('pouls images='+fr+' pire='+Math.round(max)+'ms chargement='+(document.getElementById('ld')?'affiché':'retiré')+(m?' mém='+Math.round(m.usedJSHeapSize/1e6)+'Mo':'')+(window.cv?' canvas='+cv.width+'x'+cv.height:''));max=0;if(++beats>=30)clearInterval(iv)},1000);
+window.DGwrap=function(){DG('scripts chargés');['buildZ','loadG','fit','ui','tick','draw','buildGround','drawTown','buildVillage','saveG','gpuLost'].forEach(function(n){var o=window[n];if(typeof o!=='function')return;var c=0;window[n]=function(){var log=++c<=3||n==='gpuLost',a=performance.now();if(log)DG('> '+n);var r=o.apply(this,arguments);var d=performance.now()-a;if(log||d>500)DG('< '+n+' '+Math.round(d)+'ms');return r}})}})();
+</script>
+<script>
+function lire(){try{return JSON.parse(localStorage.getItem('zzdiag')||'[]')}catch(e){return[]}}
+var J=lire();document.getElementById('n').textContent=J.length+' lignes dans le journal.';document.getElementById('v').textContent=J.slice(-60).join('\n');
+document.getElementById('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lire().join('\n')],{type:'text/plain'}));a.download='bourg-vigie-journal.txt';a.click()};
+document.getElementById('go').onclick=async function(){try{localStorage.removeItem('zzdiag');var h=await (await fetch('index.html',{cache:'reload'})).text();
+ var spy='<script>'+document.getElementById('spy').textContent+'<\/script>';
+ h=h.replace('<head>',function(){return '<head>'+spy}).replace('<script src="main.js"><\/script>',function(){return '<script>DGwrap()<\/script><script src="main.js"><\/script><script>DG("main.js terminé")<\/script>'});
+ document.open();document.write(h);document.close()}catch(e){document.getElementById('n').textContent='Échec : '+e.message}};
+</script></body></html>
