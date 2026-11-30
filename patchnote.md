@@ -1,5 +1,18 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.6.4 « Correctif 3D → 2D »
+
+Version affichée dans les Options : **v4.6.4**
+
+### Ajouté
+- Démarrage de secours : si un lancement en 3D plante dans les 15 premières secondes, le suivant se fait en 2D. Ajouter `?2d` à la fin de l'adresse force aussi la 2D.
+
+### Corrigé
+- Plantage possible au passage de 3D à 2D : le jeu sauvegarde puis se recharge pour libérer la mémoire 3D ; l'écran « Passage en 2D… » bloque les touches pendant ce temps.
+
+### Modifié
+- Aucun changement d'équilibrage ni de sauvegarde. Les releases prévues sont décalées d'un numéro.
+
 ## v4.6.3 « La Rôdeuse (2/2) »
 
 Version affichée dans les Options : **v4.6.3**

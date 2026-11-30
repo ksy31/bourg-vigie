@@ -2172,7 +2172,12 @@ function frame(){
  K.ft.push(K.fi>.0167?dt*.016667/K.fi:dt);K.fr=(K.fr||0)+dt;if(K.ft.length>50){const a=K.ft.reduce((s,v)=>s+v,0)/K.ft.length,nn=K.ft.length;K.ft=[];K.fps=nn/K.fr;K.fr=0;qAuto(a);if(plOn&&a>1/30&&K.pr<=1&&K.plc>3)K.plc--;
   if(a>1/38&&K.pr>1){K.pr=Math.max(1,K.pr-.25);ren.setPixelRatio(K.pr);resize()}else if(a<1/55&&K.pr<K.prMax){K.pr=Math.min(K.prMax,K.pr+.25);ren.setPixelRatio(K.pr);resize()}}
  overlay(BM);return true}
-function setOn(v){K.on=!!v;if(K.on&&!init()){K.on=false}window.BRO=K.on;try{localStorage.setItem('bvr',K.on?'3':'2')}catch(e){}if(glc)glc.style.display=K.on?'block':'none';if(!K.on){PT.clear();cx.clearRect(0,0,W,H);K.bwT=0;bwShow(false)}else{gKey=vgKey=vKey='';K.plk=null;try{localStorage.removeItem('bvx')}catch(e){}}const b=$('r3');if(b)b.textContent=K.on?'🧊 3D':'🖼️ 2D';fit()}
+// v4.6.4 : 3D -> 2D = sauvegarde puis rechargement (libère toute la mémoire 3D avant de dessiner la carte 2D)
+function to2D(){if(to2D.on)return;to2D.on=1;gpuLost.on=1;try{localStorage.setItem('bvr','2')}catch(e){}try{if(!S.over)saveG()}catch(e){}
+ const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9999;background:#171c1e;color:#e8e6df;display:flex;align-items:center;justify-content:center;font-size:18px';o.textContent='Passage en 2D…';document.body.appendChild(o);
+ try{glc.style.display='none';ren.dispose();ren.forceContextLoss()}catch(e){}
+ setTimeout(()=>location.reload(),600)}
+function setOn(v){if(to2D.on)return;if(!v&&K.ok){to2D();return}K.on=!!v;if(K.on&&!init()){K.on=false}window.BRO=K.on;try{localStorage.setItem('bvr',K.on?'3':'2')}catch(e){}if(glc)glc.style.display=K.on?'block':'none';if(!K.on){PT.clear();cx.clearRect(0,0,W,H);K.bwT=0;bwShow(false)}else{gKey=vgKey=vKey='';K.plk=null;try{localStorage.removeItem('bvx')}catch(e){}}const b=$('r3');if(b)b.textContent=K.on?'🧊 3D':'🖼️ 2D';fit()}
 function boot(){qload();
  const SF=isSafe();if(SF){K.q='b';K.ql=0;K.pf=.3;const q=$('qb');if(q){q.textContent='⚙️ Basse';q.onclick=()=>toast('Qualité bloquée par le mode sans échec')}}
  let v='2';try{v=localStorage.getItem('bvr')||'2'}catch(e){}K.on=v==='3'&&typeof THREE!=='undefined';window.BRO=K.on;const b=$('r3');if(b){b.onclick=()=>setOn(!K.on);b.textContent=K.on?'🧊 3D':'🖼️ 2D'}}
