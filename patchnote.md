@@ -1,6 +1,18 @@
 # Patchnotes — Bourg-Vigie
 
-## v4.6.6 « Chemins et placements »
+## v4.6.7 « Torches et repos »
+
+Version affichée dans les Options : **v4.6.7**
+
+### Corrigé
+- La caméra qui suit un aventurier au repos se centre sur l’auberge, même tournée.
+
+### Modifié
+- 3D : la torche de l'aventurier flotte dans son dos, plus haut quand il porte le sac de butin ; en combat, elle est plantée entre lui et le monstre.
+- 2D et 3D : un aventurier au repos chez lui disparaît comme à l'auberge ; en le suivant, la caméra se centre sur le bâtiment avec « en repos » au-dessus.
+- Aucun changement d'équilibrage ni de sauvegarde. Les releases prévues sont décalées d'un numéro.
+
+ Chemins et placements »
 
 Version affichée dans les Options : **v4.6.6**
 

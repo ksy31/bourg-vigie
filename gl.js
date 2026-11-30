@@ -1755,6 +1755,11 @@ function heroFor(h){let o=HM.get(h.id);const fem=gd(h,h.name)==='♀',hs=!!h.hs,
  return o}
 function bpush(x,z){for(const it of S.pl){const d=bdim(NK[it.e]||'H'),b=blocal(it,BYAW(it),x,z),hw=d.hw+.8,hd=d.hd+.8;if(Math.abs(b.r)<hw&&Math.abs(b.f)<hd){let r=b.r,f=b.f;if(hd-Math.abs(f)<=hw-Math.abs(r))f=f<0?-hd:hd;else r=r<0?-hw:hw;x=b.cx+r*b.c+f*b.sn;z=b.cz-r*b.sn+f*b.c}}return[x,z]}
 function hpos(h,BM){const bm=BM.get(h.id);if(bm){const p=bpos(h,bm);return[p[0]/sc,p[1]/sc]}if(h.st==='town'&&(h.sub==='wait'||h.sub==='do'))return bpush(h.x,h.y);const vq=((h.x-T.x)/VR.rx)**2+((h.y-T.y)/VR.ry)**2,f=vq<1.1?0:Math.min(1,(vq-1.1)/.3);return bpush(h.x+((h.id%3)-1)*.5*f,h.y+((h.id%2)-.5)*.6*f)}
+// v4.6.7 : torche flottante dans le dos (plus haute avec le sac de butin) ; en combat, plantée au sol entre l'aventurier et le monstre
+function torchPlace(o,h){const t=o.tg,fg=h.st==='fight',piv=o.m.userData.piv,par=fg?o.g:piv,u=PXSZ/PXH,tm=performance.now()/1000;if(t.parent!==par)par.add(t);
+ if(fg){const dx=2.6,dz=-1.4,[x,z]=[o.x,o.z]; // o.g est tourné vers l'est : x local = nord, z local = est
+  t.position.set(-dz/HS,(HC(x+dx,z+dz)-HC(x,z))/HS+9*u,dx/HS);t.rotation.y=(K.az||0)-o.ry}
+ else{t.position.set(-(o.lt.visible?26:23)*u,((o.lt.visible?58:34)+Math.sin(tm*3+h.id))*u,-.25);t.rotation.y=0}}
 function updHeroes(dt,tm){
  const BM=bAssign(),kd=dkl(),seen=new Set();
  for(const h of S.hero){const bm=BM.get(h.id);if(hidn(h)&&!bm)continue;seen.add(h.id);const o=heroFor(h),[x,z]=hpos(h,BM),y=HC(x,z);
@@ -1769,7 +1774,7 @@ function updHeroes(dt,tm){
   o.bs.visible=!!h.bless;if(h.bless){for(let i=0;i<3;i++){const a=tm*1.6+i*2.094,s=o.bs.children[i];s.position.set(Math.cos(a)*.8,(ride(h)?.95+RDY():.95)+Math.sin(tm*2+i*2)*.12,Math.sin(a)*.8);s.scale.setScalar(.55+.1*Math.sin(tm*5+i*2))}}o.lt.visible=!!(h.loot&&(h.st==='back'||h.st==='town'));if(o.lt.visible){const sg=o.lt.children[o.lt.children.length-1];if(sg&&sg.material)sg.material.opacity=.7+.3*Math.sin(tm*5+h.id);const sps=o.lt.userData.sp;if(sps)sps.forEach((q,i)=>{const ph=(tm*.8+i/5)%1;q.position.set(Math.sin(tm*3+i*1.7)*.34,.25+ph*.95,Math.cos(tm*2.3+i)*.2);q.material.opacity=Math.sin(ph*PI)*.8});o.lt.position.y=(ride(h)?1+RDY():1)+Math.sin(tm*4+h.id)*.035}
   const vq=((x-T.x)/VR.rx)**2+((z-T.y)/VR.ry)**2,tf=1-Math.min(1,Math.max(0,(1.25-vq)/.3));
   const fz=ZA.find(q=>q.n==='Forêt'),fr=fz?ZRD(fz.n):1,ff=fz?1-Math.min(1,Math.max(0,(Math.hypot(x-fz.x,z-fz.y)-fr*.85)/(fr*.2))):0,kh=Math.max(kd,ff);
-  o.gl.material.opacity=kh*.85*tf;o.gl.visible=kh>0.01&&tf>.01;o.tg.visible=kh>.12&&tf>.02;const gOn=kh>.01&&tf>.01;o.gd.visible=gOn;if(gOn)o.gd.material.opacity=kh*.42*tf*(.9+.1*Math.sin(tm*9+h.id));if(o.tg.visible){const f=.85+.15*Math.sin(tm*12+h.id*3);o.fl.scale.set(.2*f,.27*f,1);o.gl.scale.setScalar((1.4+.2*f)*1.55)}
+  o.gl.material.opacity=kh*.85*tf;o.gl.visible=kh>0.01&&tf>.01;o.tg.visible=kh>.12&&tf>.02;const gOn=kh>.01&&tf>.01;o.gd.visible=gOn;if(gOn)o.gd.material.opacity=kh*.42*tf*(.9+.1*Math.sin(tm*9+h.id));if(o.tg.visible)torchPlace(o,h);if(o.tg.visible){const f=.85+.15*Math.sin(tm*12+h.id*3);o.fl.scale.set(.2*f,.27*f,1);o.gl.scale.setScalar((1.4+.2*f)*1.55)}
   o.bl=!!bm;heroFx(o,h,fg,tm,x,y,z);thFx(o,h,tm,x,y,z);sprUpd(o,h,mv,fg,tm,kh*tf);if(o.hor)horseUpd(o,h,mv,x,y,z);if(o.m.userData.pg)pgApply(o,h,tm);o.g.visible=true}
  for(const [id,o] of HM)if(!seen.has(id)){if(!S.hero.some(q=>q.id===id)){if(o.lf&&!o.dy)o.dy=tm;if(o.dy&&tm-o.dy<3){const q=tm-o.dy,u=o.m.userData;u.piv.rotation.z=-PI/2*Math.min(1,q/.45)*(u.piv.scale.x||1);u.piv.position.y=.1*Math.min(1,q/.45);if(q>2.2){u.mat.transparent=true;u.mat.opacity=Math.max(0,1-(q-2.2)/.8)}o.bs.visible=o.lt.visible=o.tg.visible=o.gd.visible=o.gl.visible=false;continue}heroG.remove(o.g);disp(o.g);HM.delete(id)}else o.g.visible=false}
  fxUpd(tm);return BM}
@@ -2078,7 +2083,7 @@ function smUpd(tm){if(!SM.ok){const c=document.createElement('canvas');c.width=c
   s.material.opacity=Math.sin(Math.PI*ph)*(o.v?.5:.42)*(1-Math.min(1,wxMix()[1])*.6);s.material.color.set(o.v?'#4a4540':'#c9c9c9').multiplyScalar(1-.55*dk())}}
 // ---------- caméra / entrées ----------
 function updCam(dt){
- if(fol!=null){const h=S.hero.find(z=>z.id===fol),q=h||deads().find(z=>z.id===fol);if(q){const [x,z]=h?hpos(h,bAssign()):[q.x,q.y];if(K.lastFol!==fol){K.dist=Math.min(K.dist,70);K.lastFol=fol}K.tx+=(x-K.tx)*Math.min(1,dt*6);K.tz+=(z-K.tz)*Math.min(1,dt*6)}else fol=null}else K.lastFol=null;
+ if(fol!=null){const h=S.hero.find(z=>z.id===fol),q=h||deads().find(z=>z.id===fol);if(q){const [x,z]=h?(hidn(h)&&!bAssign().get(h.id)?restC(h):hpos(h,bAssign())):[q.x,q.y];if(K.lastFol!==fol){K.dist=Math.min(K.dist,70);K.lastFol=fol}K.tx+=(x-K.tx)*Math.min(1,dt*6);K.tz+=(z-K.tz)*Math.min(1,dt*6)}else fol=null}else K.lastFol=null;
  {const w=fol!=null?HW(K.tx,K.tz):H3(K.tx,K.tz);K.ty=K.ty==null?w:K.ty+(w-K.ty)*Math.min(1,dt*6)}
  K.dist=Math.min(950,Math.max(32,K.dist));K.tx=Math.min(WXd,Math.max(0,K.tx));K.tz=Math.min(WYd,Math.max(0,K.tz));
  {const s=Math.min(260,Math.max(70,K.dist*.5)),sc3=sun.shadow.camera;if(Math.abs(sc3.right-s)>4){sc3.left=-s;sc3.right=s;sc3.top=s;sc3.bottom=-s;sc3.updateProjectionMatrix()}}
@@ -2114,7 +2119,7 @@ function overlay(BM){
    const L=Math.atan2(cam3.position.y,Math.hypot(cam3.position.x-K.tx,cam3.position.z-K.tz))*.75,t=HS*PXSZ*(.91+.08*L+(ride(h)?.07:0)),o=t*Math.sin(L);p=pj(x-Math.sin(K.az||0)*o,HC(x,z)+t*Math.cos(L)+HS*((ride(h)?RDY():0)+.12),z-Math.cos(K.az||0)*o)}if(!p)continue;
   const ex=[];if(h.st==='fight'&&h.en)ex.push([h.en.n,'#ffb3a8']);if(showT&&(h.st==='go'||h.st==='back'))ex.push([fm(rem(h)),'#e6f1ff']);
   lab(`${sn(h.name)} · niv. ${h.lv}`,/⁠/.test(h.name),p,h.id===fol?FOLC:'#fff',ex)}
- if(fol!=null){const q=S.hero.find(z=>z.id===fol);if(q&&hidn(q)&&!BM.get(q.id)){const ib=vdim().u.find(a=>a[1]===NE.A);if(ib){const x=T.x+ib[0][0],z=T.y+ib[0][1]+3.3,p=pj(x,H3(x,z)+3.6,z);if(p){lab(`${sn(q.name)} · niv. ${q.lv}`,/\u2060/.test(q.name),p,FOLC,[['en repos','#b8e0ff']])}}}}
+ if(fol!=null){const q=S.hero.find(z=>z.id===fol);if(q&&hidn(q)&&!BM.get(q.id)){const [x,z]=restC(q),p=pj(x,H3(x,z)+(q.home?6.5:8.5),z);if(p)lab(`${sn(q.name)} · niv. ${q.lv}`,/\u2060/.test(q.name),p,FOLC,[['en repos','#b8e0ff']])}}
  for(const k in S.npc){const it=S.pl.find(x=>x.e===NE[k]);if(!it||it.cn||!NPV[k])continue;const n=S.npc[k],[x,z]=(o=>o?[o.g.position.x,o.g.position.z]:npcPos(k,it))(NPG.get(k)),p=pj(x,H3(x,z)+HS*(PXSZ*.97+.4),z);lab(`${sn(n.n)} · niv. ${n.lv}`,/\u2060/.test(n.n),p,'#e6d6ff')}
  for(const it of S.pl){const c=it.cn||it.rb;if(!c)continue;const p=slot(it),x=T.x+p[0],z=T.y+p[1],q=pj(x,H3(x,z)+(BTOP[NK[it.e]||'H']||6.7)+3,z);lab('🔨 '+Math.min(99,Math.floor(c.t/c.T*100))+' %',0,q,'#fff')}
  for(const m of S.marks){const a=S.t-m.t;if(a>MKT)continue;const p=pj(m.x,HW(m.x,m.y)+1.5,m.y);if(!p)continue;cx.globalAlpha=Math.max(.35,1-a/240);cx.font='20px serif';cx.fillText('💀',p[0],p[1]);if(m.n){cx.font=(/⁠/.test(m.n)?'italic ':'')+`700 ${fs}px Alegreya,serif`;cx.lineWidth=3;cx.strokeStyle='rgba(20,28,22,.85)';cx.strokeText(sn(m.n),p[0],p[1]+14);cx.fillStyle=m.id===fol?FOLC:'#fff';cx.fillText(sn(m.n),p[0],p[1]+14)}cx.globalAlpha=1}

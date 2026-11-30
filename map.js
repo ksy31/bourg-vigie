@@ -90,7 +90,9 @@ function vpath(a,b){const n=vnet();if(!n)return[];
  const w=[];r.forEach((c,k)=>{if(k%2===1||k===r.length-1)w.push({x:Math.round((n.x0+c%n.NX)*10)/10,y:Math.round((n.y0+((c/n.NX)|0))*10)/10})});return w}
 const base=h=>{const it=(h.home&&S.pl.find(x=>x.h===h.home))||S.pl.find(x=>x.e===NE.A)||S.pl[0];return door(it)};
 let VR={rx:19,ry:17.5};
-const hidn=h=>h.st==='rest'&&!h.home;
+const hidn=h=>h.st==='rest';
+// v4.6.7 : bâtiment où l'aventurier se repose (maison, sinon auberge) et son centre
+const restIt=h=>(h.home&&S.pl.find(x=>x.h===h.home))||S.pl.find(x=>x.e===NE.A)||S.pl[0],restC=h=>{const p=slot(restIt(h));return[T.x+p[0],T.y+p[1]]};
 const NK=Object.fromEntries(Object.entries(NE).map(([k,v])=>[v,k]));
 const BS={A:{w:'#e6d3a8',r:'#9b4a2f',inn:1},V:{w:'#ece2c8',r:'#3f5f8a',big:1},F:{w:'#b9b2a4',r:'#55555e',c:1,dk:1},T:{w:'#d9b98f',r:'#7a3d2e',c:1},S:{w:'#efeae0',r:'#6c7fb5',tw:1},M:{w:'#a8794a',aw:1},E:{w:'#a8794a',r:'#6b4a2a',wide:1},I:{w:'#a9acb6',r:'#3f4e6b',sh:1},C:{w:'#d9c9a3',r:'#7a2f3a',gh:1},N:{w:'#cdc3e4',r:'#4b3a86',c:1},H:{w:'#d9b98f',c:1}};
 const ENG={};function engr(ch,x,y,s){let c=ENG[ch];if(!c){c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const tn=(col)=>{const q=document.createElement('canvas');q.width=q.height=64;const h=q.getContext('2d');h.font='44px serif';h.textAlign='center';h.textBaseline='middle';h.fillText(ch,32,34);h.globalCompositeOperation='source-in';h.fillStyle=col;h.fillRect(0,0,64,64);return q};g.drawImage(tn('#140b06'),2,2);g.drawImage(tn('#f3e2b4'),0,0);ENG[ch]=c}cx.save();cx.globalAlpha=.85;cx.drawImage(c,x-s/2,y-s/2,s,s);cx.restore()}
@@ -513,7 +515,7 @@ function bstars(x,y){const t=performance.now()/1000*.8,g=cx;g.fillStyle='#ffe082
 function h2(q){const v=((q.x-T.x)/VR.rx)**2+((q.y-T.y)/VR.ry)**2,f=v<1.1?0:Math.min(1,(v-1.1)/.3);return[q.x*sc+((q.id%3)-1)*sc*1.5*f,q.y*sc+((q.id%2)-.5)*sc*2*f]}
 function draw(){
  const BM=bAssign();
- if(fol!=null){const q=S.hero.find(z=>z.id===fol);if(q){const bm=BM.get(q.id),bp=bm?bpos(q,bm):h2(q);cam.x=W/2-bp[0]*cam.z;cam.y=H/2-bp[1]*cam.z;clampCam()}else{const m=deads().find(z=>z.id===fol);if(m){cam.x=W/2-m.x*sc*cam.z;cam.y=H/2-m.y*sc*cam.z;clampCam()}else fol=null}}
+ if(fol!=null){const q=S.hero.find(z=>z.id===fol);if(q){const bm=BM.get(q.id),bp=bm?bpos(q,bm):hidn(q)?restC(q).map(v=>v*sc):h2(q);cam.x=W/2-bp[0]*cam.z;cam.y=H/2-bp[1]*cam.z;clampCam()}else{const m=deads().find(z=>z.id===fol);if(m){cam.x=W/2-m.x*sc*cam.z;cam.y=H/2-m.y*sc*cam.z;clampCam()}else fol=null}}
  cx.save();cx.translate(cam.x,cam.y);cx.scale(cam.z,cam.z);cx.fillStyle='#8fae7a';cx.fillRect(-W*2,-H*2,W*(MS+4),H*(MS+4));
  if(W>0){const k=W+JSON.stringify(S.zp)+T.x+','+T.y+BZ.x+','+BZ.y+S.zv.join('');if(GC.k!==k){GC.k=k;buildGround()}cx.drawImage(GC.c,0,0,W*MS,H*MS)}
  cx.textAlign='center';
@@ -545,6 +547,7 @@ function draw(){
  for(const m of S.marks){const a=S.t-m.t;if(a>MKT)continue;cx.globalAlpha=Math.max(.35,1-a/240);cx.font=`${sc*5}px serif`;cx.fillText('💀',m.x*sc,m.y*sc+sc*2);if(m.n){const fs=11/cam.z;cx.font=(/\u2060/.test(m.n)?'italic ':'')+`700 ${fs}px Alegreya,serif`;cx.lineJoin='round';cx.lineWidth=3/cam.z;cx.strokeStyle='rgba(20,28,22,.85)';const tx=sn(m.n),ty=m.y*sc+sc*2+fs*1.1;cx.strokeText(tx,m.x*sc,ty);cx.fillStyle=m.id===fol?FOLC:'#fff';cx.fillText(tx,m.x*sc,ty)}cx.globalAlpha=1}
  {cx.globalAlpha=1;cx.textAlign='center';cx.lineJoin='round';const fs=10/cam.z,LB=[],lab=(t,i,x,y,c)=>LB.push({t,i,x,y,c});
   for(const k in S.npc){const it=S.pl.find(x=>x.e===NE[k]);if(!it)continue;const p=slot(it),n=S.npc[k];lab(`${sn(n.n)} · niv. ${n.lv}`,/\u2060/.test(n.n),(T.x+p[0]+(k==='V'?5.6:4.8))*sc,(T.y+p[1]+1.1)*sc-sc*4.2-3/cam.z,'#e6d6ff')}
+  {const q=fol!=null&&S.hero.find(z=>z.id===fol);if(q&&hidn(q)&&!BM.get(q.id)){const [x,z]=restC(q),y=(z-7.5)*sc;lab(`${sn(q.name)} · niv. ${q.lv}`,/\u2060/.test(q.name),x*sc,y,FOLC);lab('en repos',0,x*sc,y+fs*1.15,'#b8e0ff')}}
   for(const h of S.hero){const bm=BM.get(h.id);if(hidn(h)&&!bm)continue;const hp=bm?bpos(h,bm):h2(h);lab(`${sn(h.name)} · niv. ${h.lv}`,/\u2060/.test(h.name),hp[0],hp[1]-sc*(h.hs?6.6:5.2)-3/cam.z,h.id===fol?FOLC:null);if(h.st==='fight')lab(h.en.n,0,hp[0],hp[1]-sc*(h.hs?6.6:5.2)-3/cam.z+fs*1.15)}
   for(const it of S.pl){const c=it.cn||it.rb;if(!c)continue;const p=slot(it);lab('🔨 '+Math.min(99,Math.floor(c.t/c.T*100))+' %',0,(T.x+p[0])*sc,(T.y+p[1])*sc-sc*(BTOP[NK[it.e]||'H']+1.2)-3/cam.z)}
   const PL=[];LB.sort((a,b)=>a.y-b.y);for(const l of LB){cx.font=(l.i?'italic ':'')+`700 ${fs}px Alegreya,serif`;l.w=cx.measureText(l.t).width+2/cam.z;for(let k=0;k<12&&PL.some(p=>Math.abs(p.x-l.x)<(p.w+l.w)/2&&Math.abs(p.y-l.y)<fs*1.05);k++)l.y-=fs*1.05;PL.push(l);cx.lineWidth=2.5/cam.z;cx.strokeStyle='rgba(20,28,22,.85)';cx.strokeText(l.t,l.x,l.y);cx.fillStyle=l.c||'#fff';cx.fillText(l.t,l.x,l.y)}}
