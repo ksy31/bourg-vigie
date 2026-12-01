@@ -1,5 +1,17 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.0 « Le Chasseur (1/2) »
+
+Version affichée dans les Options : **v4.7.0**
+
+### Ajouté
+- Chasseur ♂ en nouveau personnage (menu Développeur → Personnage, non coché par défaut) : tenue « peau de loup », 5 coiffures à la couleur de l’aventurier, marche, cavalier, arc partagé avec le Rôdeur.
+- Tenues aux 10 paliers et 10 sets légendaires avec effets propres.
+- Louveteau familier avec chaque armure légendaire (il prend le thème de l’armure) : il suit son maître, court à côté du cheval, et reste à côté pendant le combat (derrière lui), la fouille, la construction et la victoire. Au repos, il est caché avec lui.
+
+### Modifié
+- Pas de changement d’équilibrage ni de sauvegarde. Gestes du Chasseur (combat, victoire, fouille, construction) prévus en v4.7.1. Comme les autres nouveaux personnages, il n’apparaît qu’en 3D.
+
 ## v4.6.9 « Graphismes Ultra »
 
 Version affichée dans les Options : **v4.6.9**

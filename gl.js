@@ -1519,7 +1519,7 @@ function buildSprHero(cls,fem,id,col,eq,coif){eq=eq||{};if(pgUse(cls,fem))return
  const ham=mkPxHammer(),uu=PXSZ/PXH;ham.g.position.set((33.5-24)*uu,PXSZ-2*uu-52.5*uu,.1);piv.add(ham.g);
  m.userData={legs:lg,arms:ar,T:G0(),body:G0(),cls,fem,orb:null,H:0,mesh,piv,tex,mat,ham};return m}
 // v4.3.0 : nouveau Guerrier : même structure que buildSprHero, case 112x128, pied au sol
-function buildPgHero(cls,fem,id,eq,coif,col){const rd=cls==='R',pa=cls==='Pa',vo=cls==='V',as=cls==='As',mg=cls==='M',ne=cls==='Ne',cw=rd?PG_R.cw:PG_M.cw,ch=rd?PG_R.cw:PG_M.ch,feet=rd?PG_R.feet:PG_FEET,hair=pgHairOf(id,col),cv=rd?rSheet(id,eq,coif,hair,fem):ne?mSheet(id,eq,coif,hair,fem,true):mg?mSheet(id,eq,coif,hair,fem):as?vSheet(id,eq,coif,hair,fem,1):vo?vSheet(id,eq,coif,hair,fem):pa?paSheet(id,eq,coif,fem,col):pgSheet(id,eq,fem,coif,col),tex=pxTex(cv,PXF.length),uu=PXSZ/PXH,u=uu*PG_S,mat=new TH.MeshBasicMaterial({map:tex,alphaTest:.5,side:TH.DoubleSide});mat.userData.px=1;
+function buildPgHero(cls,fem,id,eq,coif,col){const ch_=cls==='Ch';if(ch_)return buildChHero(cls,fem,id,eq,coif,col);const rd=cls==='R',pa=cls==='Pa',vo=cls==='V',as=cls==='As',mg=cls==='M',ne=cls==='Ne',cw=rd?PG_R.cw:PG_M.cw,ch=rd?PG_R.cw:PG_M.ch,feet=rd?PG_R.feet:PG_FEET,hair=pgHairOf(id,col),cv=rd?rSheet(id,eq,coif,hair,fem):ne?mSheet(id,eq,coif,hair,fem,true):mg?mSheet(id,eq,coif,hair,fem):as?vSheet(id,eq,coif,hair,fem,1):vo?vSheet(id,eq,coif,hair,fem):pa?paSheet(id,eq,coif,fem,col):pgSheet(id,eq,fem,coif,col),tex=pxTex(cv,PXF.length),uu=PXSZ/PXH,u=uu*PG_S,mat=new TH.MeshBasicMaterial({map:tex,alphaTest:.5,side:TH.DoubleSide});mat.userData.px=1;
  const mesh=new TH.Mesh(new TH.PlaneGeometry(cw*u,ch*u).translate(0,ch*u/2-(ch-feet)*u,0),mat);mesh.castShadow=true;
  const m=new TH.Group(),G0=()=>new TH.Group(),lg=[0,1].map(()=>({hip:G0(),kn:G0()})),ar=[0,1].map(()=>({sh:G0(),el:G0()})),piv=G0();piv.add(mesh);m.add(piv);
  ar.forEach((a,i)=>{a.sh.add(a.el);m.add(a.sh)});
@@ -1531,6 +1531,22 @@ function buildPgHero(cls,fem,id,eq,coif,col){const rd=cls==='R',pa=cls==='Pa',vo
  if(vo||as){atx.repeat.y=1/Math.ceil(an/PG_VCOLS);atx.offset.y=1-atx.repeat.y}else if(mg||ne){atx.repeat.y=.5;atx.offset.y=.5}else if(rd){atx.repeat.y=1/3;atx.offset.y=2/3}
  mat.userData.alt=[tex,atx];mat.userData.geos=[mesh.geometry,geoA];
  m.userData={legs:lg,arms:ar,T:G0(),body:G0(),cls,fem,orb:null,H:0,mesh,piv,tex,atx,geoW:mesh.geometry,geoA,mat,ham,pg:1,rd,pa,vo,as,mg,ne,hair,an};return m}
+// v4.7.0 : Chasseur (image 144x160, pieds à y=136) ; avec une tenue légendaire, son louveteau est un sprite à part, à côté de lui
+function buildChHero(cls,fem,id,eq,coif,col){const{w,h:H,feet,lw,lh,sol}=PG_CH,hair=pgHairOf(id,col),tex=pxTex(chSheet(id,eq,coif,hair),PXF.length),u=PXSZ/PXH*PG_S,mat=new TH.MeshBasicMaterial({map:tex,alphaTest:.5,side:TH.DoubleSide});mat.userData.px=1;
+ const mesh=new TH.Mesh(new TH.PlaneGeometry(w*u,H*u).translate(0,H*u/2-(H-feet)*u,0),mat);mesh.castShadow=true;
+ const m=new TH.Group(),G0=()=>new TH.Group(),lg=[0,1].map(()=>({hip:G0(),kn:G0()})),ar=[0,1].map(()=>({sh:G0(),el:G0()})),piv=G0();piv.add(mesh);m.add(piv);
+ ar.forEach((a,i)=>{a.sh.add(a.el);m.add(a.sh)});
+ const ham=mkPxHammer();piv.add(ham.g);
+ mat.userData.alt=[tex];mat.userData.geos=[mesh.geometry];
+ let lv=null;const av=pgVar(eq.a,id);
+ if(av>10){const t=pxTex(chLouveSheet(av),36),mt=new TH.MeshBasicMaterial({map:t,alphaTest:.5,side:TH.DoubleSide});mt.userData.px=1;
+  const me=new TH.Mesh(new TH.PlaneGeometry(lw*u,lh*u).translate(0,lh*u/2-(lh-sol)*u,0),mt);me.castShadow=true;lv=G0();lv.add(me);m.add(lv);lv.userData={tex:t,mat:mt}}
+ m.userData={legs:lg,arms:ar,T:G0(),body:G0(),cls,fem,orb:null,H:0,mesh,piv,tex,atx:tex,geoW:mesh.geometry,geoA:mesh.geometry,mat,ham,pg:1,ch:1,lv,hair};return m}
+// louveteau : même vue et même sens que son maître ; il marche avec lui, court à côté du cheval ; en combat il se tient derrière lui
+function chLouve(o,h,mv,tm){const u=o.m.userData,lv=u.lv;if(!lv)return;const on=ride(h),f=Math.round((on?o.rtex:u.tex).offset.x*PXF.length),v=PXF[f][0]==='s'?1:PXF[f][0]==='b'?2:0,fg=h.st==='fight',
+  marche=mv&&!fg,i=!marche?(tm/.13+h.id|0)%6:on?(Math.floor(o.ph*10/(2*PI)*6)%6+6)%6:PG_SLOT[f]%6,s=u.piv.scale.x<0?-1:1,px=PXSZ/PXH*PG_S;
+ lv.visible=true;lv.userData.tex.offset.x=(v*12+(marche?0:6)+i)/36;lv.userData.mat.color.copy(u.mat.color);
+ lv.position.set((on?PG_CH.selle:PG_CH.pied)[v]*px*s*(fg?-1:1),0,.06);lv.scale.x=s;lv.rotation.x=u.piv.rotation.x}
 // affiche la pose d'action (o.act) ou revient au sprite de marche ; petit saut de victoire
 function pgApply(o,h,tm){const u=o.m.userData,act=o.act;u.mesh.geometry=act!=null?u.geoA:u.geoW;
  if(act!=null){u.mat.map=u.atx;if(u.vo||u.as||u.mg||u.ne||u.rd){const n=u.mg||u.ne||u.rd?PG_MCOLS:PG_VCOLS;u.atx.offset.set(act%n/n,1-(1+(act/n|0))*u.atx.repeat.y)}else u.atx.offset.x=act/u.an}else if(u.mat.map===u.atx)u.mat.map=u.tex;
@@ -1555,7 +1571,7 @@ function sprUpd(o,h,mv,fg,tm,tb){
  const u=o.m.userData,az=K.az||0;o.m.rotation.y=az-o.ry;
  const rel=o.ry-az,fx=Math.sin(rel),fz=Math.cos(rel),bk=fz<-.35;
  let f=bk?3:0;if(fg||o.af===12||o.af===7){if(o.af>0)f=o.af}else if(mv){const k=Math.floor((((o.ph*7/(2*Math.PI))%1)+1)%1*6);f=Math.abs(fx)>.78?WKS[k]:bk?WKB[k]:WKF[k]}else if(o.bl)f=bk?8:7;
- if(u.pg){o.act=pgPose(o,h,mv,fg,tm,ride(h));if(fg||o.af===12||o.af===7||(!mv&&o.bl))f=bk?3:0}
+ if(u.pg){o.act=pgPose(o,h,mv,fg,tm,ride(h));if(fg||o.af===12||o.af===7||(!mv&&o.bl))f=u.ch&&Math.abs(fx)>.78?23:bk?3:0}
  u.tex.offset.x=f/PXF.length;u.piv.rotation.x=-Math.atan2(cam3.position.y,Math.hypot(cam3.position.x-K.tx,cam3.position.z-K.tz))*.75;u.piv.scale.x=fx<-.35?-1:1;{const tg=!u.pg&&o.cr&&h.st==='loot'?.72+.03*Math.sin(tm*5+h.id):1;o.cz=o.cz==null?1:o.cz+(tg-o.cz)*.15;u.piv.scale.y=o.cz}u.piv.rotation.z=o.fr?-.22*u.piv.scale.x:0;
  const l=Math.min(1.1,1-.5*dk()+.4*tb);u.mat.color.setRGB(l,l,l*1.06);{const hm=u.ham;hm.g.visible=!!o.bl&&!u.pg;if(o.bl){hm.g.rotation.z=.35+.85*Math.sin(tm*8+h.id);hm.mat.color.setRGB(l,l,l*1.06)}}
  const wx=Math.cos(az)*.55+Math.sin(az)*.15,wz=-Math.sin(az)*.55+Math.cos(az)*.15,c=Math.cos(o.ry),s2=Math.sin(o.ry);
@@ -1747,7 +1763,7 @@ function fxDust(o){const g=o.g,sz=Math.max(1,Math.min(3.4,(o.b.S0||1)*(o.b.wide|
 function heroFor(h){let o=HM.get(h.id);const fem=gd(h,h.name)==='♀',hs=!!h.hs,hv=hs?PCOL.hs[(h.id*7)%4]:null;
  if(o&&(!!o.m.userData.pg!==pgUse(h.c,fem)||o.cls!==h.c||o.fem!==fem||o.hs!==hs||o.col!==h.col||o.ek!==h.eq.w+'.'+h.eq.a+'.'+h.eq.b+'.'+h.eq.s)){heroG.remove(o.g);disp(o.g);HM.delete(h.id);o=null}
  if(!o){const m=buildSprHero(h.c,fem,h.id,h.col,h.eq,h.coif),g=new TH.Group();g.add(m);
-  let hor=null,rtex=null;if(hs){const U=m.userData;hor=mkHorse(hv,U.pg);g.add(hor);rtex=U.pg?pxTex(U.rd?rRideSheet(h.eq||{},h.id,h.coif,U.hair,fem):U.ne?mRideSheet(h.eq||{},h.id,h.coif,U.hair,fem,true):U.mg?mRideSheet(h.eq||{},h.id,h.coif,U.hair,fem):U.vo||U.as?vRideSheet(h.eq||{},h.id,h.coif,U.hair,fem,U.as):U.pa?paRideSheet(U.tex.image,h.eq||{},h.id,fem):pgRideSheet(U.tex.image,U.atx.image,h.id,h.eq||{},fem),PXF.length):rideTex(U.tex.image);U.mat.userData.alt=U.pg&&U.atx?[U.tex,U.atx,rtex]:[U.tex,rtex]}
+  let hor=null,rtex=null;if(hs){const U=m.userData;hor=mkHorse(hv,U.pg);g.add(hor);rtex=U.pg?pxTex(U.ch?chRideSheet(h.eq||{},h.id,h.coif,U.hair):U.rd?rRideSheet(h.eq||{},h.id,h.coif,U.hair,fem):U.ne?mRideSheet(h.eq||{},h.id,h.coif,U.hair,fem,true):U.mg?mRideSheet(h.eq||{},h.id,h.coif,U.hair,fem):U.vo||U.as?vRideSheet(h.eq||{},h.id,h.coif,U.hair,fem,U.as):U.pa?paRideSheet(U.tex.image,h.eq||{},h.id,fem):pgRideSheet(U.tex.image,U.atx.image,h.id,h.eq||{},fem),PXF.length):rideTex(U.tex.image);U.mat.userData.alt=U.pg&&U.atx?[U.tex,U.atx,rtex]:[U.tex,rtex]}
   const gl=new TH.Sprite(new TH.SpriteMaterial({map:glowTex(),color:'#ffd37a',blending:TH.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));const tg=new TH.Group();tg.add(mkPxTorch());const fl=new TH.Sprite(new TH.SpriteMaterial({map:glowTex(),color:'#ff9a2a',blending:TH.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));gl.material.color.set('#ffb35a');gl.scale.set(1.5,1.5,1);gl.position.y=.17;tg.add(gl);tg.position.set(11*PXSZ/PXH,20*PXSZ/PXH,.08);m.userData.piv.add(tg);tg.visible=false;
   const lt=new TH.Group();{const bm=new Acc().add(box(.34,.4,.16),'#ffd21f',0,0,0,{shade:0}).add(box(.37,.12,.19),'#ffe65a',0,.2,0,{shade:0}).add(box(.08,.1,.02),'#fffbd0',0,.1,.09,{shade:0}).add(cyl(.065,.065,.4),'#ffc400',0,.33,0,{rz:PI/2,shade:0}).mesh(lt,0);bm.material=new TH.MeshBasicMaterial({vertexColors:true,fog:false});bm.castShadow=false;bm.receiveShadow=false}lt.userData.sp=[];for(let i=0;i<5;i++){const sp=new TH.Sprite(new TH.SpriteMaterial({map:starTex(),color:'#fff1a0',blending:TH.AdditiveBlending,depthWrite:false,depthTest:false,transparent:true,opacity:0}));sp.renderOrder=6;sp.scale.set(.15,.15,1);lt.add(sp);lt.userData.sp.push(sp)}const lc=new TH.Sprite(new TH.SpriteMaterial({map:glowTex(),color:'#fff3a0',blending:TH.AdditiveBlending,depthWrite:false,transparent:true,opacity:.9}));lc.scale.set(.42,.42,1);lt.add(lc);const lg=new TH.Sprite(new TH.SpriteMaterial({map:glowTex(),color:'#ffe033',blending:TH.AdditiveBlending,depthWrite:false,transparent:true,opacity:.8}));lg.scale.set(.75,.75,1);lt.add(lg);lt.scale.setScalar(1.25);lt.position.set(0,hs?1.5:1,-.3);lt.visible=false;g.add(lt);const bs=new TH.Group();for(let i=0;i<3;i++){const st=new TH.Sprite(new TH.SpriteMaterial({map:fxTex('bstar'),color:'#ffffff',transparent:true,depthTest:true,depthWrite:false}));st.renderOrder=6;st.scale.set(.34,.34,1);bs.add(st)}bs.visible=false;g.add(bs);
   const gd=new TH.Mesh(new TH.PlaneGeometry(1,1).rotateX(-PI/2),new TH.MeshBasicMaterial({map:glowTex(),color:'#ff9a40',blending:TH.AdditiveBlending,depthWrite:false,transparent:true,opacity:0,polygonOffset:true,polygonOffsetFactor:-2,fog:false}));gd.scale.set(8,1,8);gd.position.y=.05;gd.renderOrder=1;gd.visible=false;g.add(gd);g.add(csChar(1.5));
@@ -1775,8 +1791,8 @@ function updHeroes(dt,tm){
   const vq=((x-T.x)/VR.rx)**2+((z-T.y)/VR.ry)**2,tf=1-Math.min(1,Math.max(0,(1.25-vq)/.3));
   const fz=ZA.find(q=>q.n==='Forêt'),fr=fz?ZRD(fz.n):1,ff=fz?1-Math.min(1,Math.max(0,(Math.hypot(x-fz.x,z-fz.y)-fr*.85)/(fr*.2))):0,kh=Math.max(kd,ff);
   o.gl.material.opacity=kh*.85*tf;o.gl.visible=kh>0.01&&tf>.01;o.tg.visible=kh>.12&&tf>.02;const gOn=kh>.01&&tf>.01;o.gd.visible=gOn;if(gOn)o.gd.material.opacity=kh*.42*tf*(.9+.1*Math.sin(tm*9+h.id))*uk();if(o.tg.visible)torchPlace(o,h);if(o.tg.visible){const f=.85+.15*Math.sin(tm*12+h.id*3);o.fl.scale.set(.2*f,.27*f,1);o.gl.scale.setScalar((1.4+.2*f)*1.55)}
-  o.bl=!!bm;heroFx(o,h,fg,tm,x,y,z);thFx(o,h,tm,x,y,z);sprUpd(o,h,mv,fg,tm,kh*tf);if(o.hor)horseUpd(o,h,mv,x,y,z);if(o.m.userData.pg)pgApply(o,h,tm);o.g.visible=true}
- for(const [id,o] of HM)if(!seen.has(id)){if(!S.hero.some(q=>q.id===id)){if(o.lf&&!o.dy)o.dy=tm;if(o.dy&&tm-o.dy<3){const q=tm-o.dy,u=o.m.userData;u.piv.rotation.z=-PI/2*Math.min(1,q/.45)*(u.piv.scale.x||1);u.piv.position.y=.1*Math.min(1,q/.45);if(q>2.2){u.mat.transparent=true;u.mat.opacity=Math.max(0,1-(q-2.2)/.8)}o.bs.visible=o.lt.visible=o.tg.visible=o.gd.visible=o.gl.visible=false;continue}heroG.remove(o.g);disp(o.g);HM.delete(id)}else o.g.visible=false}
+  o.bl=!!bm;heroFx(o,h,fg,tm,x,y,z);thFx(o,h,tm,x,y,z);sprUpd(o,h,mv,fg,tm,kh*tf);if(o.hor)horseUpd(o,h,mv,x,y,z);if(o.m.userData.pg)pgApply(o,h,tm);chLouve(o,h,mv,tm);o.g.visible=true}
+ for(const [id,o] of HM)if(!seen.has(id)){if(!S.hero.some(q=>q.id===id)){if(o.lf&&!o.dy)o.dy=tm;if(o.dy&&tm-o.dy<3){const q=tm-o.dy,u=o.m.userData;u.piv.rotation.z=-PI/2*Math.min(1,q/.45)*(u.piv.scale.x||1);u.piv.position.y=.1*Math.min(1,q/.45);if(q>2.2){u.mat.transparent=true;u.mat.opacity=Math.max(0,1-(q-2.2)/.8)}o.bs.visible=o.lt.visible=o.tg.visible=o.gd.visible=o.gl.visible=false;if(u.lv)u.lv.visible=false;continue}heroG.remove(o.g);disp(o.g);HM.delete(id)}else o.g.visible=false}
  fxUpd(tm);return BM}
 // ---------- ciel / lumière ----------
 // ===== v3.3.5 : éclairage de la démo, ciel, lampadaires, volcan, forêts =====

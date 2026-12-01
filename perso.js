@@ -141,17 +141,17 @@ function vActSheet(eq,id,coif,hair,fem,as){const A=160,cf=Math.max(0,Math.min(4,
 // thèmes dans l'ordre de THP : [métal sombre, métal clair, cape sombre, cape claire] (null : cape démoniaque)
 const PG_TH=[[[52,96,142],[232,250,255],[30,70,120],[96,160,214]],[[14,16,44],[104,108,170],[14,16,50],[48,52,116]],[[28,12,8],[142,92,70],[72,22,8],[190,72,18]],[[40,14,72],[214,164,252],[46,12,70],[140,66,190]],[[84,70,56],[246,236,208],[14,50,62],[50,140,156]],[[18,34,18],[142,184,122],[28,50,18],[78,118,44]],[[10,14,40],[100,118,176],[12,18,56],[42,58,128]],[[60,112,150],[240,255,255],[30,118,140],[130,218,230]],[[12,8,16],[118,100,116],null,null],[[96,52,8],[255,236,150],[110,66,18],[214,158,56]]];
 // v4.4.1 : bvperso = liste des nouveaux designs cochés (classe + 0 homme / 1 femme) ; ancien réglage '1' = tous les prêts, '0' = aucun
-const PG_PRETS=['G0','G1','Pa0','Pa1','V0','V1','As0','As1','M0','M1','R0','R1','Ne0','Ne1'];
+const PG_PRETS=['Ch0','G0','G1','Pa0','Pa1','V0','V1','As0','As1','M0','M1','R0','R1','Ne0','Ne1'];
 const PG={sel:(()=>{try{const v=localStorage.getItem('bvperso');if(v==='1')return PG_PRETS.slice();const l=JSON.parse(v||'[]');return Array.isArray(l)?PG_PRETS.filter(k=>l.includes(k)):[]}catch(e){return[]}})(),ready:false,img:{},d:null};
 PG.on=PG.sel.length>0;
 // fichier d'une image : perso_g_<nom>.png, ou perso_f_<nom>.png pour les 4 planches propres à la Guerrière
-const pgFile=k=>'perso_'+(/^(f|pa|v|as|m|ne|r)_/.test(k)?k:'g_'+k)+'.png';
+const pgFile=k=>'perso_'+(/^(f|pa|v|as|m|ne|r|ch)_/.test(k)?k:'g_'+k)+'.png';
 // pied à y=120 dans une case 112x128 ; 112 px du nouveau personnage = 66 px de l'ancien
 const PG_FEET=120,PG_AX=56,PG_S=66/112;
 // emplacement de PXF -> image source (0-5 face, 6-11 dos, 12-17 profil ; face 2 et dos 8 = pose d'attente)
 const PG_SLOT=(()=>{const a=new Array(29).fill(2);[[0,1,2,3,4,5],[6,7,8,9,10,11],[12,13,14,15,16,17]].forEach((l,v)=>l.forEach((k,i)=>{a[[[1,2,15,16,17,18],[4,5,19,20,21,22],[23,24,25,26,27,28]][v][i]]=k}));a[3]=a[8]=8;return a})();
-function pgLoad(){if(!PG.on||typeof document==='undefined'||typeof Image==='undefined')return;const N=['corps','epee','bouclier','epaul','act','act_epee','act_bouclier','act_epaul','f_corps','f_epaul','f_act','f_act_epaul','tetes','f_tetes','pa_corps','pa_tetes','pa_act','pa_f_corps','pa_f_tetes','pa_f_act','v_corps','v_f_corps','v_dague','v_epaul','v_act','v_actp','v_actd','v_f_act','v_f_actp','as_corps','as_act','as_actp','as_f_corps','as_f_act','as_f_actp',...(PG.sel.includes('M0')?['m_corps','m_leg','m_act','m_actleg']:[]),...(PG.sel.includes('M1')?['m_f_corps','m_f_leg','m_f_act','m_f_actleg']:[]),...(PG.sel.some(k=>k[0]==='M')?['m_baton','m_selle','m_actbaton']:[]),...(PG.sel.includes('Ne0')?['ne_corps','ne_leg','ne_act','ne_actleg']:[]),...(PG.sel.includes('Ne1')?['ne_f_corps','ne_f_leg','ne_f_act','ne_f_actleg']:[]),...(PG.sel.some(k=>k.startsWith('Ne'))?['ne_baton','ne_selle','ne_actbaton']:[]),...(PG.sel.includes('R0')?['r_corps','r_tetes','r_epaul','r_arc','r_mat','r_act','r_actarc','r_actmat']:[]),...(PG.sel.includes('R1')?['r_f_corps','r_f_tetes','r_f_epaul','r_f_arc','r_f_mat','r_f_act','r_f_actarc','r_f_actmat']:[])]; /* planches du Mage et de la Mage : seulement s'ils sont cochés */ let n=0;
- for(const k of N){const im=new Image();im.onload=()=>{PG.img[k]=im;if(++n===N.length){try{const px=m=>{const c=pgCv(m.width,m.height),x=c.getContext('2d');x.drawImage(m,0,0);return x.getImageData(0,0,c.width,c.height)};PG.d=px(PG.img.corps);PG.a=px(PG.img.act);PG.fd=px(PG.img.f_corps);PG.fa=px(PG.img.f_act);PG.tg=px(PG.img.tetes);if(PG.img.r_tetes)PG.rt=px(PG.img.r_tetes);if(PG.img.r_f_tetes)PG.rft=px(PG.img.r_f_tetes);PG.tf=px(PG.img.f_tetes);PG.pd=px(PG.img.pa_corps);PG.pt=px(PG.img.pa_tetes);PG.px=px(PG.img.pa_act);PG.pfd=px(PG.img.pa_f_corps);PG.pft=px(PG.img.pa_f_tetes);PG.pfx=px(PG.img.pa_f_act);PG.vd=px(PG.img.v_corps);PG.vfd=px(PG.img.v_f_corps);PG.vac=px(PG.img.v_act);PG.vap=px(PG.img.v_actp);PG.vfac=px(PG.img.v_f_act);PG.vfap=px(PG.img.v_f_actp);PG.asfd=px(PG.img.as_f_corps);PG.asfac=px(PG.img.as_f_act);PG.asfap=px(PG.img.as_f_actp);PG.asd=px(PG.img.as_corps);PG.asac=px(PG.img.as_act);PG.asap=px(PG.img.as_actp);if(PG.img.m_corps){PG.md=px(PG.img.m_corps);PG.mad=px(PG.img.m_act)}if(PG.img.ne_corps){PG.ned=px(PG.img.ne_corps);PG.nead=px(PG.img.ne_act)}if(PG.img.ne_f_corps){PG.nfd=px(PG.img.ne_f_corps);PG.nfad=px(PG.img.ne_f_act)}if(PG.img.m_f_corps){PG.mfd=px(PG.img.m_f_corps);PG.mfad=px(PG.img.m_f_act)}PG.ready=true}catch(e){}}};im.src=pgFile(k)}}
+function pgLoad(){if(!PG.on||typeof document==='undefined'||typeof Image==='undefined')return;const N=['corps','epee','bouclier','epaul','act','act_epee','act_bouclier','act_epaul','f_corps','f_epaul','f_act','f_act_epaul','tetes','f_tetes','pa_corps','pa_tetes','pa_act','pa_f_corps','pa_f_tetes','pa_f_act','v_corps','v_f_corps','v_dague','v_epaul','v_act','v_actp','v_actd','v_f_act','v_f_actp','as_corps','as_act','as_actp','as_f_corps','as_f_act','as_f_actp',...(PG.sel.includes('M0')?['m_corps','m_leg','m_act','m_actleg']:[]),...(PG.sel.includes('M1')?['m_f_corps','m_f_leg','m_f_act','m_f_actleg']:[]),...(PG.sel.some(k=>k[0]==='M')?['m_baton','m_selle','m_actbaton']:[]),...(PG.sel.includes('Ne0')?['ne_corps','ne_leg','ne_act','ne_actleg']:[]),...(PG.sel.includes('Ne1')?['ne_f_corps','ne_f_leg','ne_f_act','ne_f_actleg']:[]),...(PG.sel.some(k=>k.startsWith('Ne'))?['ne_baton','ne_selle','ne_actbaton']:[]),...(PG.sel.includes('R0')?['r_corps','r_tetes','r_epaul','r_arc','r_mat','r_act','r_actarc','r_actmat']:[]),...(PG.sel.includes('R1')?['r_f_corps','r_f_tetes','r_f_epaul','r_f_arc','r_f_mat','r_f_act','r_f_actarc','r_f_actmat']:[]),...(PG.sel.includes('Ch0')?['ch_corps','ch_tetes','ch_masques','ch_fx','ch_louve',...(PG.sel.includes('R0')?[]:['r_arc'])]:[])]; /* planches du Mage et de la Mage : seulement s'ils sont cochés */ let n=0;
+ for(const k of N){const im=new Image();im.onload=()=>{PG.img[k]=im;if(++n===N.length){try{const px=m=>{const c=pgCv(m.width,m.height),x=c.getContext('2d');x.drawImage(m,0,0);return x.getImageData(0,0,c.width,c.height)};PG.d=px(PG.img.corps);PG.a=px(PG.img.act);PG.fd=px(PG.img.f_corps);PG.fa=px(PG.img.f_act);PG.tg=px(PG.img.tetes);if(PG.img.r_tetes)PG.rt=px(PG.img.r_tetes);if(PG.img.ch_tetes)PG.cht=px(PG.img.ch_tetes);if(PG.img.r_f_tetes)PG.rft=px(PG.img.r_f_tetes);PG.tf=px(PG.img.f_tetes);PG.pd=px(PG.img.pa_corps);PG.pt=px(PG.img.pa_tetes);PG.px=px(PG.img.pa_act);PG.pfd=px(PG.img.pa_f_corps);PG.pft=px(PG.img.pa_f_tetes);PG.pfx=px(PG.img.pa_f_act);PG.vd=px(PG.img.v_corps);PG.vfd=px(PG.img.v_f_corps);PG.vac=px(PG.img.v_act);PG.vap=px(PG.img.v_actp);PG.vfac=px(PG.img.v_f_act);PG.vfap=px(PG.img.v_f_actp);PG.asfd=px(PG.img.as_f_corps);PG.asfac=px(PG.img.as_f_act);PG.asfap=px(PG.img.as_f_actp);PG.asd=px(PG.img.as_corps);PG.asac=px(PG.img.as_act);PG.asap=px(PG.img.as_actp);if(PG.img.m_corps){PG.md=px(PG.img.m_corps);PG.mad=px(PG.img.m_act)}if(PG.img.ne_corps){PG.ned=px(PG.img.ne_corps);PG.nead=px(PG.img.ne_act)}if(PG.img.ne_f_corps){PG.nfd=px(PG.img.ne_f_corps);PG.nfad=px(PG.img.ne_f_act)}if(PG.img.m_f_corps){PG.mfd=px(PG.img.m_f_corps);PG.mfad=px(PG.img.m_f_act)}PG.ready=true}catch(e){}}};im.src=pgFile(k)}}
 const pgCv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const pgUse=(cls,fem)=>PG.ready&&!!PG.dep&&PG.sel.includes(cls+(fem?1:0));
 // variante d'une pièce selon son palier (0-14) ; à partir de 11, thème légendaire du jeu
@@ -195,7 +195,35 @@ function pgRideSheet(walk,act,id,eq,fem){const{cw,ch}=PG_M,D=fem?PG.fa:PG.a,Y=PG
   const o=pgCv(cw,ch),x=o.getContext('2d');(v===1?[top,lg]:[lg,top]).forEach(c=>x.drawImage(c,0,0));return o});
  PG_SLOT.forEach((k,i)=>cx.drawImage(views[i>=23?1:[3,4,5,8,19,20,21,22].includes(i)?2:0],i*cw,0));return cv}
 // image d'action à afficher (null : marche ou attente). o.af et o.fs viennent de heroFx
+// v4.7.0 : Chasseur (perso_ch_*.png), arc du Rôdeur (perso_r_arc). Cases 128 posées en (8,16) dans une image 144x160, pieds à y=136.
+// Colonnes : 0-17 marche (face, dos, profil), 18-20 cavalier (face, profil, dos). Corps : ligne = tenue 0-20. Têtes : 4 lignes par coiffure
+// (dessous + zones, dessus + zones). dec : [colonne de l'arc, dx, dy]. Gestes prévus en v4.7.1.
+// louve : 10 lignes (légendaires) ; par vue (face, profil, dos) 6 images de marche puis 6 à l'arrêt ; sol : ligne des pattes.
+// pied / selle : écart horizontal du louveteau (pixels du personnage) par vue, à pied et à côté du cheval.
+const PG_CH={w:144,h:160,feet:136,lw:66,lh:65,sol:57,pied:[-57,54,55],selle:[-78,105,78],dec:[[0,4,2],[1,4,3],[2,4,2],[3,4,2],[4,4,1],[5,4,0],[6,-2,6],[7,-2,4],[8,-2,4],[9,-2,6],[10,-2,6],[11,-2,6],[12,-24,10],[13,-18,8],[14,-5,8],[15,26,10],[16,18,8],[17,9,6],[18,4,4],[19,-21,10],[20,-2,6]]};
+function chArc(k,wv){const[col,dx,dy]=PG_CH.dec[k],c=pgCv(144,144),x=c.getContext('2d');x.drawImage(PG.img.r_arc,col*144,wv*144,144,144,0,0,144,144);
+ if(wv<11){const d=x.getImageData(0,0,144,144),P=d.data,vu=new Uint8Array(20736); // arcs simples : retire les miettes de moins de 6 pixels
+  for(let n=0;n<20736;n++){if(vu[n]||!P[n*4+3])continue;const g=[n];vu[n]=1;for(let i=0;i<g.length;i++){const px=g[i]%144,py=g[i]/144|0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const u=px+a,v=py+b,m=v*144+u;if(u>=0&&u<144&&v>=0&&v<144&&!vu[m]&&P[m*4+3]){vu[m]=1;g.push(m)}}}
+   if(g.length<6)for(const m of g)P[m*4+3]=0}
+  x.putImageData(d,0,0)}
+ return{c,dx,dy}}
+function chFrame(k,cf,av,wv,hair){const o=pgCv(144,160),x=o.getContext('2d'),T=PG.cht,
+  cheveux=r=>x.drawImage(pgPaint(T,k*128,(4*cf+r)*128,k*128,(4*cf+r+1)*128,128,128,0,0,hair),8,16),
+  corps=()=>x.drawImage(PG.img.ch_corps,k*128,av*128,128,128,8,16,128,128),
+  devant=ligne=>{const c=pgCv(128,128),q=c.getContext('2d');q.drawImage(PG.img.ch_corps,k*128,av*128,128,128,0,0,128,128);q.globalCompositeOperation='destination-in';q.drawImage(PG.img.ch_masques,k*128,ligne*128,128,128,0,0,128,128);x.drawImage(c,8,16)};
+ cheveux(0);corps();cheveux(2);
+ if(k===19||(k>=12&&k<18))devant(0);
+ const a=chArc(k,wv);x.drawImage(a.c,a.dx,a.dy);devant(1);
+ if(av>10)x.drawImage(PG.img.ch_fx,k*144,(av-11)*160,144,160,0,0,144,160);
+ return o}
+function chSheet(id,eq,coif,hair){const cf=Math.max(0,Math.min(4,coif|0)),av=pgVar(eq.a,id),wv=pgVar(eq.w,id),cv=pgCv(144*PG_SLOT.length,160),cx=cv.getContext('2d'),done={};
+ PG_SLOT.forEach((k,i)=>cx.drawImage(done[k]||(done[k]=chFrame(k,cf,av,wv,hair)),i*144,0));return cv}
+function chRideSheet(eq,id,coif,hair){const cf=Math.max(0,Math.min(4,coif|0)),av=pgVar(eq.a,id),wv=pgVar(eq.w,id),cv=pgCv(144*PG_SLOT.length,160),cx=cv.getContext('2d'),views=[0,1,2].map(v=>chFrame(18+v,cf,av,wv,hair));
+ PG_SLOT.forEach((k,i)=>cx.drawImage(views[i>=23?1:[3,4,5,8,19,20,21,22].includes(i)?2:0],i*144,0));return cv}
+// planche du louveteau d'une tenue légendaire (av 11-20)
+function chLouveSheet(av){const{lw,lh}=PG_CH,c=pgCv(36*lw,lh);c.getContext('2d').drawImage(PG.img.ch_louve,0,(av-11)*lh,36*lw,lh,0,0,36*lw,lh);return c}
 function pgPose(o,h,mv,fg,tm,onHorse){
+ if(o.m.userData.ch)return null; // v4.7.0 : le Chasseur n'a pas encore de gestes (v4.7.1)
  if(o.m.userData.rd)return rPose(o,h,mv,fg,tm,onHorse); // v4.6.1 et v4.6.3 : gestes du Rôdeur et de la Rôdeuse
  if(o.m.userData.mg||o.m.userData.ne){if(onHorse)return null;if(o.af===12)return PG_MCELL[17+((tm/.15|0)&1)]; // victoire : bâton brandi, l'éclat scintille
   const p=fg&&o.af===11?2:pgPose0(o,h,mv,fg,tm,onHorse);return p==null?null:PG_MCELL[p]} // pluie : bâton levé au ciel

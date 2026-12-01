@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.6.9 « Graphismes Ultra »**
+Version actuelle du jeu : **v4.7.0 « Le Chasseur (1/2) »**
 
 Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
@@ -913,11 +913,13 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Netteté maximale, ombres plus fines, halo lumineux renforcé.
 - [ ] Essai sur un vrai PC (fluidité, rendu).
 
-## 🔜 v4.7.0 « Le Chasseur (1/2) » (prochain)
-- [ ] Homme : référence, rotations, marche, coiffures (5), cavalier, case du menu « Personnage ». Équipement : arc du Rôdeur.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## ✅ v4.7.0 « Le Chasseur (1/2) »
+- [x] Homme : référence, rotations, marche, coiffures (5), cavalier, case du menu « Personnage ». Équipement : arc du Rôdeur.
+- Choix : tenue « peau de loup », tête nue, carquois hanche droite ; coiffures Mèches en oreilles, Queue de loup, Pointes au vent, Mèche en éclair, Crinière ; 10 paliers et 10 sets légendaires ; louveteau familier avec les armures légendaires.
+- [x] Essai validé.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.7.1 « Le Chasseur (2/2) »
+## 🔜 v4.7.1 « Le Chasseur (2/2) » (prochain)
 - [ ] Homme : combat, victoire, fouille et construction.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
