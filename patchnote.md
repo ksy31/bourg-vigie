@@ -1,5 +1,18 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.2 « La Chasseuse (1/2) »
+
+Version affichée dans les Options : **v4.7.2**
+
+### Ajouté
+- Chasseuse ♀ en nouveau personnage (menu Développeur → Personnage, case « Chasseur ♀ », non cochée par défaut) : même tenue « peau de loup », silhouette cintrée (taille et hanches marquées), marche et cavalière.
+- 5 coiffures à la couleur de l’aventurière : queue sur le côté, bandeau de chasse, épis de lionne, gerbe en palmier, tout sur une épaule.
+- Arc, 10 paliers, 10 sets légendaires avec effets, louveteau et traînées de l’arc : les mêmes que le Chasseur.
+
+### Modifié
+- En attendant ses gestes (v4.7.3), elle garde sa pose debout en combat, victoire, fouille et construction.
+- Pas de changement d’équilibrage ni de sauvegarde. Comme les autres nouveaux personnages, elle n’apparaît qu’en 3D.
+
 ## v4.7.1 « Le Chasseur (2/2) »
 
 Version affichée dans les Options : **v4.7.1**
