@@ -1538,7 +1538,7 @@ function buildChHero(cls,fem,id,eq,coif,col){const{w,h:H,feet,lw,lh,sol}=PG_CH,h
  ar.forEach((a,i)=>{a.sh.add(a.el);m.add(a.sh)});
  const ham=mkPxHammer();piv.add(ham.g);
  // v4.7.1 : planche des gestes (case 176x160 ; le corps y est centré 8 px à gauche du milieu)
- const atx=fem?tex:pxTex(chActSheet(id,eq,coif,hair),PG_MCOLS),geoA=fem?mesh.geometry:new TH.PlaneGeometry(176*u,160*u).translate(8*u,80*u-(160-feet)*u,0);if(!fem){atx.repeat.y=1/3;atx.offset.y=2/3}
+ const atx=pxTex(chActSheet(id,eq,coif,hair,fem),PG_MCOLS),geoA=new TH.PlaneGeometry(176*u,160*u).translate(8*u,80*u-(160-feet)*u,0);atx.repeat.y=1/3;atx.offset.y=2/3;
  mat.userData.alt=[tex,atx];mat.userData.geos=[mesh.geometry,geoA];
  let lv=null;const av=pgVar(eq.a,id);
  if(av>10){const t=pxTex(chLouveSheet(av),36),mt=new TH.MeshBasicMaterial({map:t,alphaTest:.5,side:TH.DoubleSide});mt.userData.px=1;

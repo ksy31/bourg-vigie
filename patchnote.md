@@ -1,5 +1,16 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.3 « La Chasseuse (2/2) »
+
+Version affichée dans les Options : **v4.7.3**
+
+### Ajouté
+- Gestes de la Chasseuse ♀ (3D) : combat à l’arc (garde, montée, tension, lâcher), victoire, fouille accroupie et construction au marteau, avec ses 5 coiffures, les 10 paliers et les 10 sets légendaires (effets compris). Faits par code à partir des gestes du Chasseur, sans nouvelle génération.
+
+### Modifié
+- Pendant la construction, la Chasseuse reste en appui de combat (jambes plantées), comme à la victoire.
+- Pas de changement d’équilibrage ni de sauvegarde.
+
 ## v4.7.2 « La Chasseuse (1/2) »
 
 Version affichée dans les Options : **v4.7.2**
