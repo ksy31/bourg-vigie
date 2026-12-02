@@ -1537,19 +1537,21 @@ function buildChHero(cls,fem,id,eq,coif,col){const{w,h:H,feet,lw,lh,sol}=PG_CH,h
  const m=new TH.Group(),G0=()=>new TH.Group(),lg=[0,1].map(()=>({hip:G0(),kn:G0()})),ar=[0,1].map(()=>({sh:G0(),el:G0()})),piv=G0();piv.add(mesh);m.add(piv);
  ar.forEach((a,i)=>{a.sh.add(a.el);m.add(a.sh)});
  const ham=mkPxHammer();piv.add(ham.g);
- mat.userData.alt=[tex];mat.userData.geos=[mesh.geometry];
+ // v4.7.1 : planche des gestes (case 176x160 ; le corps y est centré 8 px à gauche du milieu)
+ const atx=pxTex(chActSheet(id,eq,coif,hair),PG_MCOLS),geoA=new TH.PlaneGeometry(176*u,160*u).translate(8*u,80*u-(160-feet)*u,0);atx.repeat.y=1/3;atx.offset.y=2/3;
+ mat.userData.alt=[tex,atx];mat.userData.geos=[mesh.geometry,geoA];
  let lv=null;const av=pgVar(eq.a,id);
  if(av>10){const t=pxTex(chLouveSheet(av),36),mt=new TH.MeshBasicMaterial({map:t,alphaTest:.5,side:TH.DoubleSide});mt.userData.px=1;
   const me=new TH.Mesh(new TH.PlaneGeometry(lw*u,lh*u).translate(0,lh*u/2-(lh-sol)*u,0),mt);me.castShadow=true;lv=G0();lv.add(me);m.add(lv);lv.userData={tex:t,mat:mt}}
- m.userData={legs:lg,arms:ar,T:G0(),body:G0(),cls,fem,orb:null,H:0,mesh,piv,tex,atx:tex,geoW:mesh.geometry,geoA:mesh.geometry,mat,ham,pg:1,ch:1,lv,hair};return m}
+ m.userData={legs:lg,arms:ar,T:G0(),body:G0(),cls,fem,orb:null,H:0,mesh,piv,tex,atx,geoW:mesh.geometry,geoA,mat,ham,pg:1,ch:1,lv,hair};return m}
 // louveteau : même vue et même sens que son maître ; il marche avec lui, court à côté du cheval ; en combat il se tient derrière lui
-function chLouve(o,h,mv,tm){const u=o.m.userData,lv=u.lv;if(!lv)return;const on=ride(h),f=Math.round((on?o.rtex:u.tex).offset.x*PXF.length),v=PXF[f][0]==='s'?1:PXF[f][0]==='b'?2:0,fg=h.st==='fight',
+function chLouve(o,h,mv,tm){const u=o.m.userData,lv=u.lv;if(!lv)return;const on=ride(h),f=Math.round((on?o.rtex:u.tex).offset.x*PXF.length),geste=!on&&o.act!=null,v=geste||PXF[f][0]==='s'?1:PXF[f][0]==='b'?2:0,fg=h.st==='fight',
   marche=mv&&!fg,i=!marche?(tm/.13+h.id|0)%6:on?(Math.floor(o.ph*10/(2*PI)*6)%6+6)%6:PG_SLOT[f]%6,s=u.piv.scale.x<0?-1:1,px=PXSZ/PXH*PG_S;
  lv.visible=true;lv.userData.tex.offset.x=(v*12+(marche?0:6)+i)/36;lv.userData.mat.color.copy(u.mat.color);
- lv.position.set((on?PG_CH.selle:PG_CH.pied)[v]*px*s*(fg?-1:1),0,.06);lv.scale.x=s;lv.rotation.x=u.piv.rotation.x}
+ lv.position.set((on?PG_CH.selle:PG_CH.pied)[v]*px*s*(fg||geste?-1:1),0,.06);lv.scale.x=s;lv.rotation.x=u.piv.rotation.x}
 // affiche la pose d'action (o.act) ou revient au sprite de marche ; petit saut de victoire
 function pgApply(o,h,tm){const u=o.m.userData,act=o.act;u.mesh.geometry=act!=null?u.geoA:u.geoW;
- if(act!=null){u.mat.map=u.atx;if(u.vo||u.as||u.mg||u.ne||u.rd){const n=u.mg||u.ne||u.rd?PG_MCOLS:PG_VCOLS;u.atx.offset.set(act%n/n,1-(1+(act/n|0))*u.atx.repeat.y)}else u.atx.offset.x=act/u.an}else if(u.mat.map===u.atx)u.mat.map=u.tex;
+ if(act!=null){u.mat.map=u.atx;if(u.vo||u.as||u.mg||u.ne||u.rd||u.ch){const n=u.mg||u.ne||u.rd||u.ch?PG_MCOLS:PG_VCOLS;u.atx.offset.set(act%n/n,1-(1+(act/n|0))*u.atx.repeat.y)}else u.atx.offset.x=act/u.an}else if(u.mat.map===u.atx)u.mat.map=u.tex;
  if(!ride(h)){const win=o.af===12&&h.st!=='fight';if(!win)o.vs=null;else if(o.vs==null)o.vs=tm;const t=win?tm-o.vs:9;u.piv.position.set(0,t<1?Math.abs(Math.sin(t*PI/.5))*16*PXSZ/PXH*PG_S:0,0)}}
 function mkPxHammer(){const cv=document.createElement('canvas');cv.width=12;cv.height=16;const x=cv.getContext('2d');
  for(let y=0;y<16;y++)for(let i=0;i<12;i++){let c=null;if(y<5&&i>=1&&i<=10){c=(y===0||y===4||i===1||i===10)?'#1e1426':y===1?'#c8ccd8':y===3?'#5a5f6e':'#8a8fa0'}else if(y>=5&&i>=4&&i<=7){c=(i===4||i===7||y===15)?'#1e1426':i===5?'#8a5a30':'#5a3a1c'}if(c){x.fillStyle=c;x.fillRect(i,y,1,1)}}
@@ -1616,6 +1618,74 @@ function fxProj(k,a,b,t0,dur,sz,arc,trail){for(let j=0;j<=(trail||0);j++){const 
   fxAdd(s,t0+j*.03,dur,(p,s)=>{const x=a[0]+(b[0]-a[0])*p,y=a[1]+(b[1]-a[1])*p+Math.sin(p*PI)*arc,z=a[2]+(b[2]-a[2])*p;s.position.set(x,y,z);s.material.rotation=fxAng(x,y,z,b[0]-a[0],b[1]-a[1]+arc*PI*Math.cos(p*PI),b[2]-a[2])})}}
 // ===== v3.7.0 : animations ralenties, coups espacés, 4 attaques par classe (paliers niv. 1/5/10/20) =====
 const ASL=1.5,AGP=[1.8,3.6],HLV=[1,5,10,20];
+// ===== v4.7.1 : arcs légendaires (Chasseur et Rôdeur) : le tir laisse une traînée de l'élément. Images dessinées une fois par élément, puis gardées =====
+const ELM={croix:['.x.','xxx','.x.'],flocon:['x.x.x','.xxx.','xxxxx','.xxx.','x.x.x'],losange:['.x.','xxx','xxx','.x.'],etoile:['...x...','...x...','..xxx..','xxxxxxx','..xxx..','...x...','...x...'],
+ eclair:['..xx','.xx.','xxxx','..x.','.x..'],flamme:['..x..','..x..','.xxx.','xxxxx','xxxxx','.xxx.'],feuille:['....xx','..xxxx','.xxxxx','.xxxx.','xxx...','x.....'],os:['.xx....','xxx....','xxxx...','..xxx..','...xxxx','....xxx','....xx.'],
+ carre:['xx','xx'],point:['x'],fumee:['.xxx.','xxxxx','xxxxx','.xxx.']};
+// par thème (même ordre que PG_SPT) : motifs, nombre, chute, dispersion
+const ELP=[[['flocon','croix','point'],26,22,8],[['eclair','point','croix'],18,0,12],[['flamme','point','carre'],34,-26,6],[['losange','croix','point'],26,12,9],[['os','fumee','point'],22,-18,8],
+ [['feuille','feuille','losange'],28,20,10],[['etoile','croix','point'],26,6,12],[['carre','point'],20,0,4],[['flamme','fumee','point'],34,-22,7],[['etoile','croix','point'],24,-8,10]];
+const ELC={},ELVIE=.55,elRgb=(c,a)=>'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+(a==null?1:a)+')',elMix=(a,b,t)=>a.map((v,n)=>v+(b[n]-v)*t);
+function elToile(key,w,h,dessin){if(ELC[key])return ELC[key];const cv=document.createElement('canvas');cv.width=w;cv.height=h;dessin(cv.getContext('2d'));
+ const t=new TH.CanvasTexture(cv);t.magFilter=t.minFilter=TH.NearestFilter;t.generateMipmaps=false;t.colorSpace=TH.SRGBColorSpace;t.userData.k='tr';return ELC[key]=t}
+// ruban de la traînée : queue fine et pâle à gauche, tête large à droite ; 3 images pour les éléments qui bougent
+function elRuban(th,ph){return elToile('r'+th+'.'+ph,128,32,g=>{const[fo,vi,cl]=PG_SPT[th-1],blanc=[255,255,255],
+ band=(fn,larg,c,a,halo=true)=>{if(halo&&larg>=5)band(fn,larg*1.5,c,a*.3,false);const L=larg>1?larg*1.6:2;for(let x=0;x<128;x++){const u=x/127,l=Math.max(1,L*(.4+.6*u)),y=16+fn(x*2,ph);g.fillStyle=elRgb(c,(a*(.45+.55*u)).toFixed(3));g.fillRect(x,Math.round(y-l/2),1,Math.max(1,Math.round(l)))}},
+ droit=()=>0,onde=(f,amp)=>(x,p)=>Math.sin(x*f-p*2.094)*amp,
+ hz=(n)=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return(v-Math.floor(v))*12-6},zig=(x,p)=>{const i=Math.floor(x/9),u=(x%9)/9;return hz(i+p*977)*(1-u)+hz(i+1+p*977)*u};
+ switch(th){
+  case 1:band(droit,7,vi,.6);band(droit,2,cl,1);break;
+  case 2:band(zig,7,fo,.86);band(zig,4,vi,1);band(zig,1,cl,1);band((x,p)=>-zig(x+41,p)*1.3,3,vi,.82);break;
+  case 3:band(onde(.19,2),10,fo,.82);band(onde(.19,2),6,vi,1);band(droit,2,cl,1);break;
+  case 4:band(onde(.11,5),2,vi,1);band((x,p)=>-Math.sin(x*.11-p*2.094)*5,2,vi,1);band(droit,1,cl,1);break;
+  case 5:band(onde(.09,4),9,fo,.6);band(onde(.09,4),3,vi,.86);break;
+  case 6:band(onde(.13,5),4,fo,.94);band(onde(.13,5),2,vi,1);break;
+  case 7:band(droit,8,fo,.5);band(droit,3,vi,.9);band(droit,1,cl,1);break;
+  case 8:band(droit,9,fo,.4);band(droit,5,vi,1);band(droit,1,blanc,1);band(()=>-10,1,vi,.9);band(()=>10,1,vi,.9);break;
+  case 9:band(onde(.23,2.5),11,[24,4,10],.92);band(onde(.23,2.5),6,fo,1);band(droit,2,vi,1);break;
+  default:band(droit,14,fo,.31);band(droit,8,vi,.6);band(droit,3,cl,1);band(droit,1,blanc,1)}})}
+// flèche de l'élément (pointe claire à droite)
+function elFleche(th){return elToile('f'+th,22,7,g=>{const[fo,vi,cl]=PG_SPT[th-1],r=(c,x,y,w,h)=>{g.fillStyle=elRgb(c);g.fillRect(x,y,w,h)};
+ r(fo,1,1,15,5);r(cl,1,3,15,1);r(vi,2,2,12,1);r(vi,2,4,12,1);r(fo,15,0,2,7);r(cl,16,1,1,5);r(cl,17,2,2,3);r(cl,19,3,2,1);r(fo,17,1,1,1);r(fo,17,5,1,1);r(fo,19,2,1,1);r(fo,19,4,1,1);r(vi,0,1,3,1);r(vi,0,5,3,1);r(vi,0,0,1,1);r(vi,0,6,1,1)})}
+// petit morceau n (0 à 5) de la traînée
+function elMorceau(th,n){const[formes]=ELP[th-1],[fo,vi,cl]=PG_SPT[th-1],nom=formes[n%formes.length],M=ELM[nom],W=M[0].length,Ht=M.length,
+ gros=(n%3===0&&Math.max(W,Ht)<=4&&nom!=='os'&&nom!=='feuille')?2:1;
+ const t=elToile('m'+th+'.'+n,W*gros+2,Ht*gros+2,g=>{let c=n%3?vi:cl,bord=nom==='point'||nom==='carre'?null:fo;
+  if(th===6){c=n%3?vi:elMix(vi,cl,.45);if(nom==='losange'){c=[255,150,190];bord=[150,40,90]}}
+  if(th===5&&nom==='os'){c=[232,236,220];bord=[52,60,52]}
+  if(nom==='fumee'){c=th===9?[30,16,22]:vi;bord=null}
+  if((th===3||th===9)&&nom==='flamme')c=n<3?vi:fo;
+  const pts=[];M.forEach((l,y)=>{for(let x=0;x<l.length;x++)if(l[x]==='x')for(let a=0;a<gros;a++)for(let b=0;b<gros;b++)pts.push([1+x*gros+a,1+y*gros+b])});
+  if(bord){g.fillStyle=elRgb(bord,.9);for(const[x,y]of pts)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])g.fillRect(x+a,y+b,1,1)}
+  g.fillStyle=elRgb(c,nom==='fumee'?.55:1);for(const[x,y]of pts){g.clearRect(x,y,1,1);g.fillRect(x,y,1,1)}});return t}
+function elSprite(tex,x,y,z){const s=new TH.Sprite(new TH.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,fog:false}));s.renderOrder=8;s.position.set(x,y,z);s.visible=false;fxG.add(s);return s}
+// un pixel de la traînée = un pixel du personnage
+let ELU=.05;
+const ELA=new TH.Vector3(),ELB=new TH.Vector3(),ELD=new TH.Vector3();
+// habille une flèche déjà lancée (entrée f de FXL) : sa course est rejouée sur un objet témoin
+function elHabille(f,th){ELU=PXSZ/PXH*PG_S*HS;const D=f.dur,temoin={position:new TH.Vector3(),scale:new TH.Vector3(1,1,1),material:{rotation:0,opacity:1}},upd=f.upd,
+ chemin=(u,v)=>{upd(Math.min(1,Math.max(0,u)),temoin);return v.copy(temoin.position)};
+ f.s.material.map=elFleche(th);f.s.material.color.setRGB(1,1,1);f.s.scale.set(22*ELU*1.3,7*ELU*1.3,1);
+ const o=chemin(0,new TH.Vector3()),r=elSprite(elRuban(th,0),o.x,o.y,o.z);r.center.set(1,.5);r.renderOrder=7.5;
+ fxAdd(r,f.t0,D+ELVIE,(p,s)=>{const t=p*(D+ELVIE),tete=Math.min(1,t/D),queue=Math.max(0,Math.min(1,(t-ELVIE*.6)/D));if(tete-queue<.02){s.visible=false;return}
+  chemin(tete,ELA);chemin(queue,ELB);s.position.copy(ELA);
+  const L=ELA.distanceTo(ELB);ELD.setFromMatrixColumn(cam3.matrixWorld,0).multiplyScalar(L).add(ELA); // longueur vue à l'écran
+  const a=V3a.copy(ELA).project(cam3),ax=a.x*W,ay=a.y*H,b=V3a.copy(ELB).project(cam3),bx=b.x*W,by=b.y*H,c=V3a.copy(ELD).project(cam3),plein=Math.hypot(c.x*W-ax,c.y*H-ay)||1;
+  s.scale.set(Math.max(.1,L*Math.hypot(bx-ax,by-ay)/plein),32*ELU,1);s.material.rotation=Math.atan2(ay-by,ax-bx);s.material.map=elRuban(th,(th===2||th===3||th===4||th===5||th===9)?(t/.06|0)%3:0);
+  s.material.opacity=.35+.65*Math.max(0,1-Math.max(0,t-D)/(ELVIE*.6))});
+ // morceaux : moins nombreux quand beaucoup de flèches volent à la fois
+ let actifs=0;for(const q of FXL)if(q.tp)actifs++;
+ const[,,chute,disp]=ELP[th-1],part=Math.max(.45,Math.min(1,chemin(0,ELA).distanceTo(chemin(1,ELB))/(230*ELU))),n=Math.round((actifs>90?3:actifs>45?7:18)*part),alea=i=>{const v=Math.sin(i*91.7+th*131.3+f.t0*17.1)*43758.5453;return v-Math.floor(v)};
+ for(let i=0;i<n;i++){const u=(i+alea(i*5))/n,dy=(alea(i*5+1)*2-1)*disp*1.45,vx=-22+28*alea(i*5+2),vy=-8+16*alea(i*5+3),p0=chemin(u,new TH.Vector3()),
+   tex=elMorceau(th,i%6),s=elSprite(tex,p0.x,p0.y,p0.z),sx=tex.image.width*ELU*1.15,sy=tex.image.height*ELU*1.15;s.scale.set(sx,sy,1);
+  fxAdd(s,f.t0+u*D,ELVIE,(q,s)=>{const age=q*ELVIE;s.position.set(p0.x+vx*age*ELU,p0.y-(dy*.6+(vy+chute)*age+dy*.8*q)*ELU,p0.z);s.material.opacity=Math.min(1,(1-q)*2.4)});FXL[FXL.length-1].tp=1}
+ // éclat à l'arrivée
+ const fin=chemin(1,new TH.Vector3()),nf=actifs>90?0:8;
+ for(let i=0;i<nf;i++){const ang=i*PI/4,tex=elMorceau(th,i%2),s=elSprite(tex,fin.x,fin.y,fin.z);s.scale.set(tex.image.width*ELU*1.15,tex.image.height*ELU*1.15,1);
+  fxAdd(s,f.t0+D,.24,(q,s)=>{const R=(3+q*17)*ELU;ELD.setFromMatrixColumn(cam3.matrixWorld,0).multiplyScalar(Math.cos(ang)*R);s.position.copy(fin).add(ELD);s.position.y+=Math.sin(ang)*R;s.material.opacity=1-q});FXL[FXL.length-1].tp=1}}
+// après le lancement : les flèches nées depuis l'entrée n0 prennent l'élément th ; leurs anciennes copies fantômes sont retirées
+function elTirs(n0,th){const neufs=FXL.slice(n0).filter(f=>f.s.material.map&&f.s.material.map.userData.k==='arr');
+ for(const f of neufs)if(f.s.material.opacity<1){fxG.remove(f.s);f.s.material.dispose();FXL.splice(FXL.indexOf(f),1)}else elHabille(f,th)}
 function heroSp(h,sp,tm,x,y,z){const mo=MN.get(h.id),tx=mo?mo.g.position.x-(mo.b.S0||1)*1.2:x+5.5,gy=y+(ride(h)?HS*RDY():0),A=ASL;
  const TT={g_:'#8af5a0',a_:'#ffc86a'}[sp[1].slice(0,2)];if(TT){const n0=FXL.length;heroSp(h,[sp[0],sp[1].slice(2),sp[2]],tm,x,y,z);for(let i=n0;i<FXL.length;i++)FXL[i].s.material.color.set(TT);return}
  switch(sp[1]){
@@ -1746,7 +1816,10 @@ function lootFx(h,tm,x,y,z){const tx=x+5,gy=y+(ride(h)?HS*RDY():0),s=fxSp('coin'
  fxAdd(s,tm,1,(p,s)=>{s.position.set(tx+(x+.6-tx)*p,gy+.8+Math.sin(PI*p)*2.4,z);s.scale.set(Math.max(.15,Math.abs(Math.cos(p*10))),1,1);s.material.opacity=1-p*p});
  fxAdd(m,tm,.7,(p,s)=>{s.position.y=gy+.9+p*1.8;s.material.opacity=1-p})}
 function thFx(o,h,tm,x,y,z){const ts=o.ths;if(!ts||!ts.length||tm-(o.pt||0)<.3||FXL.length>36)return;o.pt=tm;const c=(o.pc=(o.pc||0)+1),th=ts[c%ts.length],q=THP[th-1],cl=c&2?q.g:q.t,up=th===6?-1.2:th===2?0:1.4,s=fxSp('mote',.5,.5,x+(Math.random()-.5)*2.6,y+(ride(h)?HS*RDY():0)+.6+Math.random()*3.2,z+(Math.random()-.5)*2.6);s.material.color.setRGB(cl[0]/255,cl[1]/255,cl[2]/255);const y0=s.position.y;fxAdd(s,tm,.9,(p,s)=>{s.position.y=y0+up*p;s.material.opacity=1-p})}
-function heroFx(o,h,fg,tm,x,y,z){let th=0,n0=0;if(fg&&(o.m.userData.mg||o.m.userData.ne)){const w=pgVar((h.eq||{}).w,h.id);if(w>10){th=w-10;n0=FXL.length}}heroFx0(o,h,fg,tm,x,y,z);if(th)for(let i=n0;i<FXL.length;i++)FXL[i].th=th}
+// palier d'arc d'un archer (11 à 20 = légendaire), quel que soit le dessin choisi
+function elPalier(h){return PG.dep?pgVar((h.eq||{}).w,h.id):0}
+function heroFx(o,h,fg,tm,x,y,z){let th=0,n0=0;if(fg&&(o.m.userData.mg||o.m.userData.ne)){const w=pgVar((h.eq||{}).w,h.id);if(w>10){th=w-10;n0=FXL.length}}const n1=FXL.length;heroFx0(o,h,fg,tm,x,y,z);if(th)for(let i=n0;i<FXL.length;i++)FXL[i].th=th;
+ if(fg&&(h.c==='R'||h.c==='Ch')){const w=elPalier(h);if(w>10)elTirs(n1,w-10)}}
 function heroFx0(o,h,fg,tm,x,y,z){
  if(o.lf&&!fg){if(h.loot)o.vt=tm;else o.ft=tm}o.lf=fg;o.fr=!fg&&!h.loot&&((h.hurt&&h.st==='back')||(o.ft&&tm-o.ft<3));
  if(fg&&h.spc&&!o.cs){o.cs=1;spellFx(h,o,tm,x,y,z)}if(!h.spc)o.cs=0;

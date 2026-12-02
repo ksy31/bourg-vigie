@@ -1,5 +1,17 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.1 « Le Chasseur (2/2) »
+
+Version affichée dans les Options : **v4.7.1**
+
+### Ajouté
+- Gestes du Chasseur ♂ (3D) : combat à l’arc (garde, montée, tension, lâcher), victoire, fouille accroupie et construction au marteau, avec ses 5 coiffures, les 10 paliers et les 10 sets légendaires.
+- Arcs légendaires du Chasseur et du Rôdeur (hommes et femmes, ancien ou nouveau dessin, en 3D) : la flèche prend l’élément et laisse sa traînée (glace, foudre, lave, cristal, os, nature, étoile, laser, démon, lumière), avec un éclat à l’arrivée. Quand beaucoup de flèches volent à la fois, les traînées ont moins de morceaux.
+
+### Modifié
+- Pendant un geste, le louveteau est de profil, derrière son maître.
+- Pas de changement d’équilibrage ni de sauvegarde.
+
 ## v4.7.0 « Le Chasseur (1/2) »
 
 Version affichée dans les Options : **v4.7.0**

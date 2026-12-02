@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.7.0 « Le Chasseur (1/2) »**
+Version actuelle du jeu : **v4.7.1 « Le Chasseur (2/2) »**
 
 Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
@@ -919,11 +919,13 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai validé.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.7.1 « Le Chasseur (2/2) » (prochain)
-- [ ] Homme : combat, victoire, fouille et construction.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## ✅ v4.7.1 « Le Chasseur (2/2) »
+- [x] Homme : combat, victoire, fouille et construction.
+- [x] Traînée élémentaire des tirs aux arcs légendaires (Chasseur et Rôdeur).
+- [x] Essai à valider.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.7.2 « La Chasseuse (1/2) »
+## 🔜 v4.7.2 « La Chasseuse (1/2) » (prochain)
 - [ ] Femme : corps par code, 5 nouvelles coiffures du joueur, marche, cavalière, case du menu.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
