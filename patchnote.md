@@ -1,5 +1,22 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.9 « Guerrier légendaire (1/2) »
+
+Version affichée dans les Options : **v4.7.9**
+
+### Ajouté
+- Guerrier ♂ : 10 tenues légendaires complètes (couleurs, motifs, forme de cape, épaulières, emblème de dos, matière animée), à pied et à cheval (face, dos, profil).
+- 10 épées légendaires (forme et effets propres, flammes du démon derrière la lame) et 10 boucliers légendaires détaillés.
+- 5 images : perso_g_leg, perso_g_epee_leg, perso_g_bouclier_leg, perso_g_ride17, perso_g_ride_epee (tout est précalculé, rien de lourd à chaque image).
+
+### Modifié
+- Palettes Lave, Laser et Démon propres au Guerrier ♂ légendaire (les autres classes gardent les leurs).
+- Guerrière, Paladin, Paladine et paliers 1 à 10 : rendu identique à v4.7.8 (vérifié).
+- Pas de changement d'équilibrage ni de sauvegarde.
+
+### À venir
+- Gestes (combat, victoire, fouille, marteau) du Guerrier légendaire : v4.8.0.
+
 ## v4.7.8 « Boucliers à cheval »
 
 Version affichée dans les Options : **v4.7.8**

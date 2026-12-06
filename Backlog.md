@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.7.8 « Boucliers à cheval »**
+Version actuelle du jeu : **v4.7.9 « Guerrier légendaire (1/2) »**
 
 Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
@@ -963,24 +963,35 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [ ] Essai sur le Z Fold 3.
 - [ ] À traiter avec la refonte des armures : morceau d'épaulière gris-argent du Paladin qui ne prend pas la couleur de l'armure.
 
-## 🔜 v4.7.9 « Effets légendaires » (prochain)
-- [ ] **Effets légendaires du Voleur** (contour lumineux, particules, emblème, gemme, liseré de cape) à étudier pour le Guerrier, la Guerrière, le Paladin et la Paladine ; essai à valider.
-- [ ] Intégration des effets retenus, précalculés (aucun calcul lourd à chaque image).
+## ✅ v4.7.9 « Guerrier légendaire (1/2) »
+- [x] Guerrier ♂ : 10 tenues légendaires complètes (couleurs, motifs, cape, épaulières, emblème de dos, matière animée), 10 épées et 10 boucliers légendaires, à pied et à cheval (face, dos, profil). Précalculé, essai validé.
+- [x] Essai à valider.
 - [ ] Essai sur le Z Fold 3.
 
-## v4.8.0 « Cheveux longs »
+## 🔜 v4.8.0 « Guerrier légendaire (2/2) » (prochain)
+- [ ] Gestes du Guerrier ♂ légendaire : combat, victoire, fouille, marteau (épées et boucliers légendaires sur les images d'action).
+- [ ] Essai à valider, puis essai sur le Z Fold 3.
+
+## v4.8.1 « Guerrière légendaire »
+- [ ] Même refonte pour la Guerrière (essai image validé avant le code), puis gestes.
+
+## v4.8.2 « Paladin légendaire »
+- [ ] Même refonte pour le Paladin (dont le morceau d'épaulière gris-argent qui ne prend pas la couleur de l'armure), puis gestes.
+
+## v4.8.3 « Paladine légendaire »
+- [ ] Même refonte pour la Paladine, puis gestes.
+
+## v4.8.4 « Audit des autres classes »
+- [ ] Armes et tenues légendaires du Voleur, de l'Assassin, du Rôdeur, du Chasseur, du Mage et du Nécromancien comparées au niveau du Guerrier ; retouches ciblées.
+
+## v4.8.5 « Cheveux longs »
 - [ ] Coiffures longues pour la Guerrière et la Paladine, sans retirer les actuelles (dessins du joueur).
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
-## v4.8.1 « Profil du Guerrier »
+## v4.8.6 « Profil du Guerrier »
 - [ ] Mesurer et comparer les profils du Guerrier, du Paladin, de la Guerrière et de la Paladine (constat v4.5.2 : visage du Guerrier 40 px de face, 22 de profil ; Assassin 27, Mage 29).
 - [ ] Retoucher les profils trop fins.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
-
-## v4.8.0 « Légendaires de toutes les classes »
-- [ ] Faire pour toutes les classes comme pour le Mage (v4.5.2) : 10 tenues légendaires complètes (couleurs, motifs sur la tenue, forme de cape, col, épaulières, emblème de dos, matière animée qui en jaillit).
-- [ ] Même niveau pour les armes légendaires : forme propre à chacune et effets qui jaillissent de l'arme.
-- [ ] Essai à valider par classe, puis essai sur le Z Fold 3.
 
 ## ⏸️ Mis de côté
 - [ ] Écran blanc bref au passage en qualité Haute (v4.0.8, Z Fold 3) : non étudié. Il est revenu à la normale en changeant de qualité. À prioriser s'il revient.
