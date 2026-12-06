@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.7.7 « Refonte de la Voleuse (2/2) »**
+Version actuelle du jeu : **v4.7.8 « Boucliers à cheval »**
 
 Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
@@ -957,12 +957,13 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai à valider.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.7.8 « Boucliers à cheval » (prochain)
-- [ ] **Bouclier coupé à la taille à cheval :** Paladin homme, Guerrier, Guerrière. Par code, sans nouvelle image.
-- [ ] **Essai à valider** avant de toucher au code du jeu.
+## ✅ v4.7.8 « Boucliers à cheval »
+- [x] Bouclier entier à cheval : Paladin homme, Guerrier, Guerrière (par code, sans nouvelle image), pixels isolés effacés, croupe de profil ajoutée aux quatre classes.
+- [x] Essai à valider.
 - [ ] Essai sur le Z Fold 3.
+- [ ] À traiter avec la refonte des armures : morceau d'épaulière gris-argent du Paladin qui ne prend pas la couleur de l'armure.
 
-## v4.7.9 « Effets légendaires »
+## 🔜 v4.7.9 « Effets légendaires » (prochain)
 - [ ] **Effets légendaires du Voleur** (contour lumineux, particules, emblème, gemme, liseré de cape) à étudier pour le Guerrier, la Guerrière, le Paladin et la Paladine ; essai à valider.
 - [ ] Intégration des effets retenus, précalculés (aucun calcul lourd à chaque image).
 - [ ] Essai sur le Z Fold 3.

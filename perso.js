@@ -41,14 +41,27 @@ function paRideSheet(walk,eq,id,fem){const{cw,ch}=PG_PA,Y=PG_A.w*4,av=pgVar(eq.a
   for(let y=93;y<ch;y++)for(let x=0;x<cw;x++){const j=(y*cw+x)*4,r=P[j],g=P[j+1],b=P[j+2],cape=r>g*2.2&&r>b*1.15&&g<60,aile=r>130&&g>130&&b>140&&Math.abs(x-56)>(v===1?4:14)&&(v!==1||x<56);
    const fin=104+Math.round(2.6*Math.sin(x*.52));if(y>fin||!(cape||aile||(v===2&&P[j+3])))P[j+3]=0}
   t.putImageData(im,0,0);
-  const ix=v*cw,lg=pgPaint(fem?PG.fa:PG.a,ix,Y,ix,Y+128,cw,ch,av,bv,null),o=pgCv(cw,ch),x=o.getContext('2d');(v===1?[top,lg]:[lg,top]).forEach(c=>x.drawImage(c,0,0));if(fem)paRideFin(x,v,PG_SLOT[slot],dy,eq,id);return o});
+  const ix=v*cw,lg=pgPaint(fem?PG.fa:PG.a,ix,Y,ix,Y+128,cw,ch,av,bv,null),o=pgCv(cw,ch),x=o.getContext('2d');(v===1?[top,lg]:[lg,top]).forEach(c=>x.drawImage(c,0,0));if(fem)paRideFin(x,v,PG_SLOT[slot],dy,eq,id);else pgRideBouc(x,v,PG_SLOT[slot],dy,eq,id,PG_PA.l);return o});
  PG_SLOT.forEach((k,i)=>cx.drawImage(views[i>=23?1:[3,4,5,8,19,20,21,22].includes(i)?2:0],i*cw,0));return cv}
 // v4.4.3 : retouches de la cavalière : pixels isolés sous la taille effacés, bouclier et épée redessinés entiers (la coupe à la taille les tronquait)
 function paRideFin(x,v,k,dy,eq,id){const{cw,ch}=PG_PA,im=x.getImageData(0,0,cw,ch),P=im.data,vu=new Uint8Array(cw*ch);
  for(let s=90*cw;s<cw*ch;s++){if(vu[s]||!P[s*4+3])continue;const g=[s];vu[s]=1;for(let i=0;i<g.length;i++){const n=g[i],a=n%cw,b=n/cw|0;for(let u=-1;u<=1;u++)for(let w=-1;w<=1;w++){const c=a+w,d=b+u,m=d*cw+c;if(c>=0&&c<cw&&d>=0&&d<ch&&!vu[m]&&P[m*4+3]){vu[m]=1;g.push(m)}}}if(g.length<8)for(const n of g)P[n*4+3]=0}
  x.putImageData(im,0,0);
  const piece=n=>{const q=PG_PAF.l[n],[u,dx,y]=q.f[k];x.drawImage(PG.img[n?'bouclier':'epee'],u*q.w,pgVar(n?eq.s:eq.w,id)*q.h,q.w,q.h,dx,y+dy,q.w,q.h)},derriere=f=>{x.globalCompositeOperation='destination-over';f();x.globalCompositeOperation='source-over'};
- if(v===0){piece(1);piece(0)}else if(v===2)derriere(()=>{piece(0);piece(1)});else{derriere(()=>piece(1));piece(0);x.drawImage(PG.img.pa_f_corps,k*cw,2*ch,cw,ch,0,dy,cw,ch)}}
+ if(v===0){piece(1);piece(0)}else if(v===2)derriere(()=>{piece(0);piece(1)});else{derriere(()=>piece(1));piece(0);x.drawImage(PG.img.pa_f_corps,k*cw,2*ch,cw,ch,0,dy,cw,ch);pgRideBouc(x,1,k,dy,eq,id,PG_PAF.l)}}
+// v4.7.8 : Paladin, Guerrier, Guerrière à cheval : pixels isolés sous la taille effacés, bouclier redessiné entier (face devant, dos derrière ; profil : bouclier côté caché)
+function pgRideBouc(x,v,k,dy,eq,id,l){const{cw,ch}=PG_M,im=x.getImageData(0,0,cw,ch),P=im.data,vu=new Uint8Array(cw*ch);
+ if(v===0){const m=(u,X,Y)=>{const c=pgCv(cw,ch),t=c.getContext('2d'),q=PG_PAF.l[1];t.drawImage(PG.img.bouclier,u*q.w,pgVar(eq.s,id)*q.h,q.w,q.h,X,Y,q.w,q.h);return t.getImageData(0,0,cw,ch).data},o=l[1],[u0,x0,y0]=o.f[k],A=m(u0,x0,y0+dy),B=m(0,22,77); // ancien bouclier coupé : ce qui dépasse du nouveau est effacé (côté gauche, hors du corps)
+  for(let y=0;y<ch;y++)for(let X=0;X<30;X++){const j=(y*cw+X)*4;if(A[j+3]&&!B[j+3])P[j+3]=0}}
+ for(let s=90*cw;s<cw*ch;s++){if(vu[s]||!P[s*4+3])continue;const g=[s];vu[s]=1;for(let i=0;i<g.length;i++){const n=g[i],a=n%cw,b=n/cw|0;for(let u=-1;u<=1;u++)for(let w=-1;w<=1;w++){const c=a+w,d=b+u,m=d*cw+c;if(c>=0&&c<cw&&d>=0&&d<ch&&!vu[m]&&P[m*4+3]){vu[m]=1;g.push(m)}}}if(g.length<8)for(const n of g)P[n*4+3]=0}
+ x.putImageData(im,0,0);if(v===1){ // profil : fesses (le dessin coupé à la taille les laisse vides), derrière tout le reste
+  let r=0,g=0,b=0,c=0;for(let y=97;y<105;y++)for(let X=53;X<63;X++){const j=(y*cw+X)*4;if(P[j+3]>200&&P[j]+P[j+1]+P[j+2]>150){r+=P[j];g+=P[j+1];b+=P[j+2];c++}}
+  if(c){const f=(k,m)=>'rgb('+Math.round(r/c*k)+','+Math.round(g/c*k)+','+Math.round(b/c*k)+')';x.globalCompositeOperation='destination-over';
+   [[6,1],[3,.8],[0,.62]].forEach(([d,k],i)=>{x.fillStyle=f(k);x.beginPath();x.ellipse(51+d*.4,93+d*.15,8-d*.3,9.5-d*.2,0,0,7);x.fill()});
+   x.fillStyle='rgb(24,10,30)';x.beginPath();x.ellipse(50.5,93,9.4,10.9,0,0,7);x.fill();x.globalCompositeOperation='source-over'}
+  if(!pgRideBouc.fin){const q=PG_PAF.l[1];x.globalCompositeOperation='destination-over';x.drawImage(PG.img.bouclier,q.w,pgVar(eq.s,id)*q.h,q.w,q.h,60,67,q.w,q.h);x.globalCompositeOperation='source-over'}
+  return}
+ const q=PG_PAF.l[1],[u1,x1,y1]=l[1].f[k];if(v===2)x.globalCompositeOperation='destination-over';v===2?x.drawImage(PG.img.bouclier,u1*q.w,pgVar(eq.s,id)*q.h,q.w,q.h,x1,y1+dy,q.w,q.h):x.drawImage(PG.img.bouclier,0,pgVar(eq.s,id)*q.h,q.w,q.h,22,77,q.w,q.h);x.globalCompositeOperation='source-over'}
 // v4.4.4 : Voleur homme. perso_v_corps.png (cases 112x128) : lignes 2c image et 2c+1 zones (coiffure c 0-4), lignes 10-11 poings et leurs zones.
 // perso_v_dague.png : 21 dagues (lignes), lame en bas ; colonnes face, face miroir, dos, dos miroir, profil lointain, profil proche.
 // perso_v_epaul.png : thèmes 1-10 (lignes), cases 32x32 : face gauche/droite, dos gauche/droite, profil.
@@ -203,7 +216,7 @@ function pgRideSheet(walk,act,id,eq,fem){const{cw,ch}=PG_M,D=fem?PG.fa:PG.a,Y=PG
   for(let n=0;n<cw*ch;n++){al[n]=Q[n*4+3]>127?1:0;if(al[n])for(let c=0;c<3;c++)Q[n*4+c]=Math.min(255,Q[n*4+c]*1.38+6)}
   for(let y=1;y<ch-1;y++)for(let x=1;x<cw-1;x++){const n=y*cw+x;if(al[n])continue;let d=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)d|=al[n+a*cw+b];if(d){Q[n*4]=24;Q[n*4+1]=10;Q[n*4+2]=30;Q[n*4+3]=255}}
   g.putImageData(L,0,0);
-  const o=pgCv(cw,ch),x=o.getContext('2d');(v===1?[top,lg]:[lg,top]).forEach(c=>x.drawImage(c,0,0));return o});
+  const o=pgCv(cw,ch),x=o.getContext('2d');(v===1?[top,lg]:[lg,top]).forEach(c=>x.drawImage(c,0,0));pgRideBouc(x,v,PG_SLOT[[0,23,3][v]],v===2?-4:-2,eq,id,fem?PG_FM.l:PG_M.l);return o});
  PG_SLOT.forEach((k,i)=>cx.drawImage(views[i>=23?1:[3,4,5,8,19,20,21,22].includes(i)?2:0],i*cw,0));return cv}
 // image d'action à afficher (null : marche ou attente). o.af et o.fs viennent de heroFx
 // v4.7.0 : Chasseur (perso_ch_*.png), arc du Rôdeur (perso_r_arc). Cases 128 posées en (8,16) dans une image 144x160, pieds à y=136.

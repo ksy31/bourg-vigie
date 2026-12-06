@@ -1,5 +1,21 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.8 « Boucliers à cheval »
+
+Version affichée dans les Options : **v4.7.8**
+
+### Corrigé
+- Bouclier du Guerrier, de la Guerrière et du Paladin coupé net à la taille à cheval : il est maintenant entier (devant de face, derrière de dos).
+- Petits pixels isolés sous la taille à cheval effacés (Guerrier, Guerrière, Paladin ; la Paladine les avait déjà).
+- Profil à cheval : il manquait le bas du dos, une croupe est ajoutée par code pour les quatre classes.
+
+### Modifié
+- De face, le bouclier est à la même place sur les quatre classes ; de profil, les quatre ont le bouclier côté caché, comme la Paladine.
+- Aucune nouvelle image, pas de changement d'équilibrage ni de sauvegarde.
+
+### À revoir plus tard
+- Épaulières du Paladin : petit morceau gris-argent au sommet des épaules qui ne prend pas la couleur de l'armure (déjà présent à pied). À traiter avec la refonte des armures.
+
 ## v4.7.7 « Refonte de la Voleuse (2/2) »
 
 Version affichée dans les Options : **v4.7.7**
