@@ -1,5 +1,18 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.5 « Refonte du Voleur (2/2) »
+
+Version affichée dans les Options : **v4.7.5**
+
+### Ajouté
+- Gestes du Voleur ♂ sur le nouveau corps (proportions du Guerrier) : garde, coups, rafale, victoire (dague lancée), fouille accroupie et construction au marteau, avec les 5 coiffures et les 10 paliers.
+- Effets légendaires pendant les gestes comme en marche : pièces façon Mage, flammes noires du démon, halo seulement pour le démon et la lumière, particules renforcées.
+
+### Modifié
+- Les poses viennent d'une génération PixelLab nettoyée par code (traînées et lames effacées) ; les dagues et le marteau sont posés par le jeu. Moins de fentes et de courses qu'avant : les jambes restent plantées.
+- La Voleuse et l'Assassin ne changent pas.
+- Pas de changement d'équilibrage ni de sauvegarde.
+
 ## v4.7.4 « Refonte du Voleur (1/2) »
 
 Version affichée dans les Options : **v4.7.4**

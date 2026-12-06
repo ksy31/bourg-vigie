@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.7.4 « Refonte du Voleur (1/2) »**
+Version actuelle du jeu : **v4.7.5 « Refonte du Voleur (2/2) »**
 
 Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
@@ -941,11 +941,12 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai à valider.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.7.5 « Refonte du Voleur (2/2) » (prochain)
-- [ ] Homme : combat, victoire, fouille et construction.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## ✅ v4.7.5 « Refonte du Voleur (2/2) »
+- [x] Homme : combat, victoire, fouille et construction (poses faites par code à partir d'une génération PixelLab nettoyée ; effets légendaires comme en marche).
+- [x] Essai à valider.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.7.6 « Refonte de la Voleuse (1/2) »
+## 🔜 v4.7.6 « Refonte de la Voleuse (1/2) » (prochain)
 - [ ] Femme : corps par code, 5 coiffures (reprise des dessins actuels à essayer d'abord), marche, cavalière.
 - [ ] Essai à valider, puis essai sur le Z Fold 3.
 
