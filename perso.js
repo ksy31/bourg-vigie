@@ -133,11 +133,11 @@ function vLegA(x,av,row,ox,oy,pc){const I=PG.img.m_leg;if(av!==19){x.drawImage(I
  const t=pgCv(160,160),u=t.getContext('2d');u.drawImage(I,12*112,row*128,112,128,ox,oy,112,128);const im=u.getImageData(0,0,160,160),Q=im.data;
  for(let n=0;n<Q.length;n+=4){if(!Q[n+3])continue;if(pc){Q[n]*=.3;Q[n+1]*=.26;Q[n+2]*=.28}else if(Q[n]>140&&Q[n+1]>100){Q[n]=255;Q[n+1]=60;Q[n+2]=30}}
  u.putImageData(im,0,0);x.drawImage(t,0,0)}
-function vActSheet(eq,id,coif,hair,fem,as){const A=160,cf=Math.max(0,Math.min(4,coif|0)),av=pgVar(eq.a,id),bv=pgVar(eq.b,id),wv=pgVar(eq.w,id),L=as?(fem?PG_ASFA:PG_ASA):fem?PG_VFA:PG_VA.p,cv=pgCv(A*PG_VCOLS,A*Math.ceil(L.length/PG_VCOLS)),cx=cv.getContext('2d'),B=as?(fem?PG.asfac:PG.asac):fem?PG.vfac:PG.vac,F=as?(fem?PG.asfap:PG.asap):fem?PG.vfap:PG.vap,body={},fist={};
+function vActSheet(eq,id,coif,hair,fem,as){const A=160,cf=Math.max(0,Math.min(4,coif|0)),av=pgVar(eq.a,id),bv=pgVar(eq.b,id),wv=pgVar(eq.w,id),L=as?(fem?PG_ASFA:PG_ASA):PG_VA.p,cv=pgCv(A*PG_VCOLS,A*Math.ceil(L.length/PG_VCOLS)),cx=cv.getContext('2d'),B=as?(fem?PG.asfac:PG.asac):fem?PG.vfac:PG.vac,F=as?(fem?PG.asfap:PG.asap):PG.vap,body={},fist={};
  L.forEach((q,k)=>{const c=pgCv(A,A),x=c.getContext('2d'),sx=q.b*A,my=(cf*2+1)*A,
   dag=([col,px,py])=>{const[ox,oy]=PG_VA.k[col];x.drawImage(PG.img.v_actd,col*PG_VA.w,wv*PG_VA.h,PG_VA.w,PG_VA.h,px+ox,py+oy,PG_VA.w,PG_VA.h)},
   ham=()=>{const[u,px,py]=q.h,e=PG_A.l[0];x.drawImage(PG.img.act_epee,(u%e.c)*e.w,(u/e.c|0)*e.h,e.w,e.h,px,py,e.w,e.h)},der=q.d.filter(d=>d[3]),dev=q.d.filter(d=>!d[3]);
-  const mv=av>10&&!fem&&!as&&PG.img.m_leg&&q.e;if(mv)vLegA(x,av,3*(av-11),q.e[0]-65,q.e[1]-49,0);
+  const mv=av>10&&!as&&PG.img.m_leg&&q.e;if(mv)vLegA(x,av,3*(av-11),q.e[0]-65,q.e[1]-49,0);
   der.forEach(dag);if(q.h&&q.h[3])ham();
   x.drawImage(body[q.b]||(body[q.b]=pgPaint(B,sx,cf*2*A,sx,my,A,A,av,bv,hair,1.5,as)),0,0);
   dev.forEach(dag);if(q.h&&!q.h[3])ham();
@@ -146,7 +146,7 @@ function vActSheet(eq,id,coif,hair,fem,as){const A=160,cf=Math.max(0,Math.min(4,
   if(q.s)dag(q.s);
   if(av>10){const th=av-10,g=av===19&&mv?[70,8,14]:PG.dep.THP[th-1].g;if(!mv)x.drawImage(PG.img.v_epaul,4*32,(th-1)*32,32,32,62+q.dx-16,63+q.dy-16,32,32);
    if(!as){const im=x.getImageData(0,0,A,A);vHem(im.data,B,sx,my,A,A,g,60+q.dy,0,null);x.putImageData(im,0,0)}}
-  cx.drawImage(vAura(c,k,eq,id,1,!fem&&!as),k%PG_VCOLS*A,(k/PG_VCOLS|0)*A)});
+  cx.drawImage(vAura(c,k,eq,id,1,!as),k%PG_VCOLS*A,(k/PG_VCOLS|0)*A)});
  return cv}
 // gl.js (portée privée) fournit PG.dep={WPM,PXHR,thFor,THP}
 // thèmes dans l'ordre de THP : [métal sombre, métal clair, cape sombre, cape claire] (null : cape démoniaque)

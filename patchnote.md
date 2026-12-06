@@ -1,5 +1,17 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.7 « Refonte de la Voleuse (2/2) »
+
+Version affichée dans les Options : **v4.7.7**
+
+### Ajouté
+- Gestes de la Voleuse sur le nouveau corps (taille cintrée, tête et cheveux des 5 coiffures) : garde, coups, rafale, victoire (dague lancée), fouille accroupie et construction au marteau, avec les 10 paliers.
+- Effets légendaires pendant les gestes comme en marche : pièces du Voleur ♂ (façon Mage), flammes noires du démon, halo seulement pour le démon et la lumière, particules renforcées.
+
+### Modifié
+- Mêmes poses, mêmes dagues et même marteau que le Voleur ♂ ; les poings sont communs aux deux.
+- Pas de changement d'équilibrage ni de sauvegarde.
+
 ## v4.7.6 « Refonte de la Voleuse (1/2) »
 
 Version affichée dans les Options : **v4.7.6**

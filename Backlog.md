@@ -1,6 +1,6 @@
 # 🏰 Backlog et Feuille de Route - Mon Jeu de Village
 
-Version actuelle du jeu : **v4.7.6 « Refonte de la Voleuse (1/2) »**
+Version actuelle du jeu : **v4.7.7 « Refonte de la Voleuse (2/2) »**
 
 Numérotation : rester en 4.x.y tant que x et y restent inférieurs à 10.
 
@@ -952,11 +952,12 @@ Voleur homme : tête nue, tenue en cuir avec cape et capuche rabattue, une dague
 - [x] Essai à valider.
 - [ ] Essai sur le Z Fold 3.
 
-## 🔜 v4.7.7 « Refonte de la Voleuse (2/2) » (prochain)
-- [ ] Femme : combat, victoire, fouille et construction.
-- [ ] Essai à valider, puis essai sur le Z Fold 3.
+## ✅ v4.7.7 « Refonte de la Voleuse (2/2) »
+- [x] Femme : combat, victoire, fouille et construction (corps cintré et coiffures Gemini sur les poses du Voleur ; effets légendaires comme en marche).
+- [x] Essai à valider.
+- [ ] Essai sur le Z Fold 3.
 
-## v4.7.8 « Boucliers à cheval »
+## 🔜 v4.7.8 « Boucliers à cheval » (prochain)
 - [ ] **Bouclier coupé à la taille à cheval :** Paladin homme, Guerrier, Guerrière. Par code, sans nouvelle image.
 - [ ] **Essai à valider** avant de toucher au code du jeu.
 - [ ] Essai sur le Z Fold 3.
