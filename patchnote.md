@@ -1,5 +1,19 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.4 « Refonte du Voleur (1/2) »
+
+Version affichée dans les Options : **v4.7.4**
+
+### Ajouté
+- Voleur ♂ refait aux proportions du Guerrier (grosse tête, même tenue : cuir, cape, capuche rabattue, tête nue) : face, dos, profil, marche, 5 coiffures et cavalier.
+- Légendaires du Voleur ♂ sur le modèle du Mage (pièces et éléments derrière le personnage) ; le démon a des flammes noires bordées de rouge et un équipement noirci.
+
+### Modifié
+- Épaulières, dagues et poings recalés sur le nouveau corps.
+- Effets légendaires du Voleur ♂ : halo supprimé sauf démon et lumière, particules plus nombreuses.
+- Les gestes (combat, victoire, fouille, construction) gardent l’ancien corps jusqu’à la v4.7.5.
+- Pas de changement d’équilibrage ni de sauvegarde.
+
 ## v4.7.3 « La Chasseuse (2/2) »
 
 Version affichée dans les Options : **v4.7.3**
