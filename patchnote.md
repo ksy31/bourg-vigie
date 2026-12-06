@@ -1,5 +1,19 @@
 # Patchnotes — Bourg-Vigie
 
+## v4.7.6 « Refonte de la Voleuse (1/2) »
+
+Version affichée dans les Options : **v4.7.6**
+
+### Ajouté
+- Voleuse : nouveau corps aux proportions du Guerrier (taille cintrée par code, mêmes bras et mêmes jambes), même tenue que le Voleur (cuir, cape, capuche rabattue, tête nue).
+- 5 nouvelles coiffures (générations Gemini) : queue haute, carré court, cheveux longs avec tresse, côtés rasés, cheveux longs lisses. Les cheveux longs retombent sur la cape et le buste, et prennent la couleur de cheveux choisie.
+- Marche (face, dos, profil) et cavalière sur le nouveau corps ; les cheveux longs retombent sur la croupe.
+- Effets légendaires de la Voleuse comme ceux du Voleur ♂ : pièces du Mage, démon en flammes noires, halo seulement pour le démon et la lumière, particules renforcées.
+
+### Modifié
+- Les gestes de la Voleuse (combat, victoire, fouille, construction) gardent l'ancien corps jusqu'à la v4.7.7.
+- Pas de changement d'équilibrage ni de sauvegarde.
+
 ## v4.7.5 « Refonte du Voleur (2/2) »
 
 Version affichée dans les Options : **v4.7.5**
